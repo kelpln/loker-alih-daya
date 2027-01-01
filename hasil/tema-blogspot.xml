@@ -138,7 +138,7 @@ fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px
 .rm{grid-column:1/-1;padding:22px 24px 24px;border-top:1px solid var(--line)}.rm .ds{margin:20px 0 0}.rm table{width:100%;margin-top:12px;border-collapse:collapse;text-align:left}.rm th,.rm td{padding:10px 24px 10px 0;border-bottom:1px solid var(--line);vertical-align:top;font-weight:400}.rm tbody th{width:24%;font-weight:600}.rm td:last-child{width:25%;padding-right:0}.rm thead th{padding-bottom:8px;border-color:var(--ink);font-size:14px;color:var(--soft)}.rm td p{max-width:none}.rm small{font-size:14px;color:var(--soft)}
 #ump{columns:2;column-gap:clamp(32px,5vw,64px)}#ump li{break-inside:avoid;display:grid;grid-template-columns:154px minmax(0,1fr) 104px;gap:14px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14.5px}#ump em{height:10px}#ump u{display:block;height:100%;background:#2B8C7E}#ump b{text-align:right;font-weight:500}#ump .on,#ump .on b{font-weight:700}#ump .on u{background:var(--act)}
 
-#umk{columns:2;column-gap:clamp(32px,5vw,64px)}#umk .qa{break-inside:avoid}#umk summary span{margin-left:10px;color:var(--soft);font-size:14px;font-weight:400}#umk .qa>div{padding-right:0}.uk li{display:flex;justify-content:space-between;gap:14px;padding:5px 0;border-bottom:1px solid var(--line);font-size:14.5px}.uk b{font-weight:500}.uk small{color:var(--soft)}
+#umk{columns:2;column-gap:clamp(32px,5vw,64px)}#umk .qa{break-inside:avoid}#umk summary span{margin-left:10px;color:var(--soft);font-size:14px;font-weight:400}#umk .qa>div{padding-right:0}.uk li{display:flex;justify-content:space-between;gap:14px;padding:5px 0;border-bottom:1px solid var(--line);font-size:14.5px}.uk b{flex:none;font-weight:500}.uk small{color:var(--soft)}
 
 /* tips aman dan kaki halaman */
 #aman{background:var(--tint)}.tp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(32px,5vw,64px)}.tp h3{padding-bottom:10px;border-bottom:1px solid var(--ink)}.tp li{padding:10px 0;border-bottom:1px solid var(--line)}.lk{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:20px}.lk a{padding:4px 0}
@@ -198,7 +198,7 @@ try{if(localStorage.getItem('lad-mode')==='dark')document.documentElement.datase
 <script src='https://cdn.jsdelivr.net/gh/kelpln/loker-alih-daya@main/hasil/blogspot.js'></script>
 <script>
 //<![CDATA[
-var BARU=window.LAD&&LAD.v>1798812476?LAD:null;
+var BARU=window.LAD&&LAD.v>1798813630?LAD:null;
 if(BARU){var s=document.getElementById('page-skin-1');if(s){if(s.sheet)s.sheet.disabled=true;s.disabled=true}
 var c=document.createElement('style');c.textContent=BARU.css;document.head.appendChild(c)}
 function LADisi(i,h){if(BARU)document.getElementById(i).innerHTML=BARU[h]}

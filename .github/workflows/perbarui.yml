@@ -26,4 +26,4 @@ jobs:
             git push
           fi
       - name: Segarkan salinan yang dibaca Blogspot
-        run: curl -fsS "https://purge.jsdelivr.net/gh/kelpln/loker-alih-daya@main/hasil/blogspot.js"
+        run: for f in hasil/blogspot.js hasil/versi.json gambar/og.png; do curl -fsS "https://purge.jsdelivr.net/gh/kelpln/loker-alih-daya@main/$f"; done
