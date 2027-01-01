@@ -4,6 +4,8 @@
   hasil/portal-tad.html      satu file HTML, logo sudah tertanam
   hasil/tema-blogspot.xml    tema Blogspot, cukup dipasang sekali
   hasil/blogspot.js          isi terbaru yang dibaca tema Blogspot
+  hasil/pasang.js            portal lengkap untuk satu postingan atau halaman Blogspot
+  hasil/tempel-di-blogspot.html  kode yang ditempel sekali di postingan itu
   hasil/versi.json           nomor versi
 
 GitHub menjalankan skrip ini sendiri setiap index.html atau logo berubah.
@@ -87,6 +89,31 @@ for usang in ("loker-alih-daya.html",):
 paket = {"v": versi, "css": css.strip(), "beranda": beranda, "menu": menu, "kaki": kaki, "skrip": skrip, "skripMenu": skrip_menu}
 (HASIL / "blogspot.js").write_text("window.LAD=" + json.dumps(paket, ensure_ascii=False).replace("</", "<\\/") + ";\n", encoding="utf-8")
 
+# ---------- satu postingan di blog yang temanya tetap ----------
+# Kode tempel memanggil pasang.js, lalu pasang.js menampilkan portal satu layar penuh.
+# ?t= berganti tiap 10 menit supaya browser tidak memakai salinan lama.
+halaman = mandiri.replace("Tips &amp; lapor</a>", 'Tips &amp; lapor</a><a href="/">Blog</a>', 1)
+assert 'href="/">Blog' in halaman
+(HASIL / "pasang.js").write_text(f"""// Portal TAD Indonesia, versi {versi}
+(function(){{
+var H={json.dumps(halaman, ensure_ascii=False).replace("</", "<" + chr(92) + "/").replace("<!--", "<" + chr(92) + "u0021--")};
+function tampil(){{document.open();document.write(H);document.close();document.documentElement.setAttribute('data-versi','{versi}')}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){{setTimeout(tampil,0)}});else tampil();
+}})();
+""", encoding="utf-8")
+(HASIL / "tempel-di-blogspot.html").write_text("""<p><img alt="Portal TAD Indonesia" src="https://cdn.jsdelivr.net/gh/kelpln/loker-alih-daya@main/gambar/og.png" style="height:auto;max-width:100%" /></p>
+<p>Portal TAD Indonesia memuat lowongan di 83 perusahaan outsourcing, hak tenaga alih daya menurut UU 27/2026, UMP dan UMK 2027, serta penghitung lembur dan THR.</p>
+<script>
+(function(d,l){
+if(!/\\/p\\/|\\/\\d{4}\\/\\d\\d\\//.test(l.pathname))return;
+var e=d.documentElement,s=d.createElement('script'),buka=function(){e.style.visibility=''};
+e.style.visibility='hidden';setTimeout(buka,6000);s.onerror=buka;
+s.src='https://cdn.jsdelivr.net/gh/kelpln/loker-alih-daya@main/hasil/pasang.js?t='+Math.floor(Date.now()/6e5);
+d.head.appendChild(s);
+})(document,location);
+</script>
+""".replace(chr(92) * 2, chr(92)), encoding="utf-8")
+
 # ---------- tema Blogspot ----------
 # Isi lengkap tetap ada di dalam tema sebagai cadangan. Kalau isi di GitHub lebih baru, isi itu yang dipakai.
 ganti = """var BARU=window.LAD&&LAD.v>%d?LAD:null;
@@ -119,7 +146,7 @@ tema = f"""<?xml version="1.0" encoding="UTF-8" ?>
 ]]></b:skin>
 <b:if cond='data:view.isHomepage'><style>#artikel{{display:none}}</style></b:if>
 {cdata(skrip_awal)}
-<script src='{SUMBER}'></script>
+{cdata("document.write('<script src=" + chr(34) + SUMBER + "?t='+Math.floor(Date.now()/6e5)+'" + chr(34) + "></'+'script>')")}
 {cdata(ganti)}
 </head>
 <body>

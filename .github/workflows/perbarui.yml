@@ -25,5 +25,17 @@ jobs:
             git commit -m "Perbarui isi folder hasil"
             git push
           fi
-      - name: Segarkan salinan yang dibaca Blogspot
-        run: for f in hasil/blogspot.js hasil/versi.json gambar/og.png; do curl -fsS "https://purge.jsdelivr.net/gh/kelpln/loker-alih-daya@main/$f"; done
+      - name: Segarkan salinan yang dibaca Blogspot, lalu pastikan sudah baru
+        run: |
+          alamat=gh/kelpln/loker-alih-daya@main
+          versi=$(python3 -c "import json;print(json.load(open('hasil/versi.json'))['versi'])")
+          for n in $(seq 1 12); do
+            for f in hasil/pasang.js hasil/blogspot.js hasil/versi.json gambar/og.png; do
+              curl -fsS -o /dev/null "https://purge.jsdelivr.net/$alamat/$f"
+            done
+            sleep 10
+            if curl -fsS "https://cdn.jsdelivr.net/$alamat/hasil/pasang.js?t=$(date +%s)" | head -1 | grep -q "versi $versi"; then
+              echo "Blogspot sudah membaca versi $versi"; exit 0
+            fi
+          done
+          echo "Salinan di jsDelivr belum berganti"; exit 1
