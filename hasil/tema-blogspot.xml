@@ -197,21 +197,26 @@ try{if(localStorage.getItem('lad-mode')==='dark')document.documentElement.datase
 </script>
 <script>
 //<![CDATA[
-document.write('<script src="https://cdn.jsdelivr.net/gh/kelpln/loker-alih-daya@main/hasil/versi.js?t='+Math.floor(Date.now()/6e4)+'"></'+'script>')
-//]]>
-</script>
-<script>
-//<![CDATA[
-if(window.LADV>1798815667)document.write('<script src="https://cdn.jsdelivr.net/gh/kelpln/loker-alih-daya@main/hasil/blogspot.js?v='+LADV+'-'+Math.floor(Date.now()/36e5)+'"></'+'script>')
-//]]>
-</script>
-<script>
-//<![CDATA[
-var BARU=window.LAD&&LAD.v>1798815667?LAD:null;
-if(BARU){var s=document.getElementById('page-skin-1');if(s){if(s.sheet)s.sheet.disabled=true;s.disabled=true}
+function LADcari(v,jadi){
+var t={v:v},n=2,sudah=0,K='lad-terbaru',R='kelpln/loker-alih-daya',P='/hasil/terbaru.json?t='+Math.floor(Date.now()/6e4);
+function baik(d){if(d&&d.v>t.v&&/^[0-9a-f]{40}$/.test(d.sha))t=d}
+function selesai(){if(sudah)return;sudah=1;try{if(t.sha)localStorage.setItem(K,JSON.stringify(t))}catch(e){}jadi(t)}
+function ambil(u,utama){fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){baik(d);if(utama)selesai()}).catch(function(){}).then(function(){if(!--n)selesai()})}
+try{baik(JSON.parse(localStorage.getItem(K)))}catch(e){}
+ambil('https://raw.githubusercontent.com/'+R+'/main'+P,1);ambil('https://cdn.jsdelivr.net/gh/'+R+'@main'+P);
+setTimeout(selesai,3500)}
+function LADunduh(v,berkas,ada,tidak){LADcari(v,function(t){if(!t.sha)return tidak();
+var s=document.createElement('script');s.onload=ada;s.onerror=tidak;s.src='https://cdn.jsdelivr.net/gh/kelpln/loker-alih-daya@'+t.sha+'/hasil/'+berkas;document.head.appendChild(s)})}
+var BARU=null,LADq=[],LADok=0;
+function LADisi(i,h){LADq.push(function(){if(BARU)document.getElementById(i).innerHTML=BARU[h]})}
+function LADjalan(h,f){LADq.push(function(){if(!BARU)return f();var s=document.createElement('script');s.textContent=BARU[h];document.body.appendChild(s)})}
+function LADmulai(){if(LADok)return;LADok=1;
+if(window.LAD&&LAD.v>1798816049){BARU=LAD;var s=document.getElementById('page-skin-1');if(s){if(s.sheet)s.sheet.disabled=true;s.disabled=true}
 var c=document.createElement('style');c.textContent=BARU.css;document.head.appendChild(c)}
-function LADisi(i,h){if(BARU)document.getElementById(i).innerHTML=BARU[h]}
-function LADjalan(h,f){if(!BARU)return f();var s=document.createElement('script');s.textContent=BARU[h];document.body.appendChild(s)}
+function jalan(){try{LADq.forEach(function(f){f()})}finally{document.documentElement.style.visibility='';var h=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(h)h.scrollIntoView()}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',jalan);else jalan()}
+document.documentElement.style.visibility='hidden';setTimeout(LADmulai,9000);
+LADunduh(1798816049,'blogspot.js',LADmulai,LADmulai);
 //]]>
 </script>
 </head>
@@ -692,8 +697,8 @@ document.addEventListener('click',e=>{if(!e.target.closest('.head'))k(false)})})
 <script>
 //<![CDATA[
 // Menu Artikel muncul sendiri kalau blog sudah punya postingan.
-fetch('/feeds/posts/summary?alt=json&max-results=1').then(function(r){return r.json()}).then(function(d){
-if(d.feed.entry&&d.feed.entry.length)document.getElementById('art').hidden=false}).catch(function(){});
+LADq.push(function(){fetch('/feeds/posts/summary?alt=json&max-results=1').then(function(r){return r.json()}).then(function(d){
+if(d.feed.entry&&d.feed.entry.length)document.getElementById('art').hidden=false}).catch(function(){})});
 //]]>
 </script>
 </body>

@@ -192,12 +192,18 @@ body.cetak>*{display:none!important}body.cetak>#cetak{display:block!important;fo
 <script>try{if(localStorage.getItem('lad-mode')==='dark')document.documentElement.dataset.mode='dark'}catch(e){}</script>
 <script>
 // Mengambil isi terbaru dari GitHub. Tanpa internet, isi di file ini yang dipakai.
-document.write('<script src="https://cdn.jsdelivr.net/gh/kelpln/loker-alih-daya@main/hasil/versi.js?t='+Math.floor(Date.now()/6e4)+'"></'+'script>')
-</script>
-<script>
-if(window.LADV>1798815667)(function(d){var e=d.documentElement,s=d.createElement('script'),buka=function(){e.style.visibility=''};
-e.style.visibility='hidden';setTimeout(buka,8000);s.onerror=buka;
-s.src='https://cdn.jsdelivr.net/gh/kelpln/loker-alih-daya@main/hasil/pasang.js?v='+LADV+'-'+Math.floor(Date.now()/36e5);d.head.appendChild(s)})(document);
+function LADcari(v,jadi){
+var t={v:v},n=2,sudah=0,K='lad-terbaru',R='kelpln/loker-alih-daya',P='/hasil/terbaru.json?t='+Math.floor(Date.now()/6e4);
+function baik(d){if(d&&d.v>t.v&&/^[0-9a-f]{40}$/.test(d.sha))t=d}
+function selesai(){if(sudah)return;sudah=1;try{if(t.sha)localStorage.setItem(K,JSON.stringify(t))}catch(e){}jadi(t)}
+function ambil(u,utama){fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){baik(d);if(utama)selesai()}).catch(function(){}).then(function(){if(!--n)selesai()})}
+try{baik(JSON.parse(localStorage.getItem(K)))}catch(e){}
+ambil('https://raw.githubusercontent.com/'+R+'/main'+P,1);ambil('https://cdn.jsdelivr.net/gh/'+R+'@main'+P);
+setTimeout(selesai,3500)}
+function LADunduh(v,berkas,ada,tidak){LADcari(v,function(t){if(!t.sha)return tidak();
+var s=document.createElement('script');s.onload=ada;s.onerror=tidak;s.src='https://cdn.jsdelivr.net/gh/kelpln/loker-alih-daya@'+t.sha+'/hasil/'+berkas;document.head.appendChild(s)})}
+(function(e){function buka(){e.style.visibility=''}
+e.style.visibility='hidden';setTimeout(buka,9000);LADunduh(1798816049,'pasang.js',function(){},buka)})(document.documentElement);
 </script>
 </head>
 <body>

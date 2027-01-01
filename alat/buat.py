@@ -5,7 +5,7 @@
   hasil/tema-blogspot.xml    tema Blogspot, cukup dipasang sekali
   hasil/blogspot.js          isi terbaru yang dibaca tema Blogspot
   hasil/pasang.js            isi terbaru yang dibaca portal-tad.html
-  hasil/versi.js             penanda versi yang dicek setiap halaman dibuka
+  hasil/terbaru.json         penanda isi terbaru, dibuat GitHub Action
   hasil/versi.json           nomor versi
 
 GitHub menjalankan skrip ini sendiri setiap index.html atau logo berubah.
@@ -18,7 +18,7 @@ from PIL import Image
 
 AKAR = Path(__file__).resolve().parent.parent
 HASIL = AKAR / "hasil"
-CDN = "https://cdn.jsdelivr.net/gh/kelpln/loker-alih-daya@main/hasil/"
+REPO = "kelpln/loker-alih-daya"
 html = (AKAR / "index.html").read_text(encoding="utf-8")
 
 # ---------- versi: hanya naik kalau sumbernya berubah ----------
@@ -83,32 +83,33 @@ body#layout #lad,body#layout #ladf{display:none}body#layout #artikel{display:blo
 """
 skrip_menu = antara(skrip, "/*menu*/", "/*akhir menu*/").strip()
 
-for usang in ("loker-alih-daya.html", "tempel-di-blogspot.html"):
+for usang in ("loker-alih-daya.html", "versi.js", "tempel-di-blogspot.html"):
     (HASIL / usang).unlink(missing_ok=True)
 paket = {"v": versi, "css": css.strip(), "beranda": beranda, "menu": menu, "kaki": kaki, "skrip": skrip, "skripMenu": skrip_menu}
 (HASIL / "blogspot.js").write_text("window.LAD=" + json.dumps(paket, ensure_ascii=False).replace("</", "<\\/") + ";\n", encoding="utf-8")
 
 # ---------- sinkron ----------
-# versi.js sangat kecil dan selalu diminta ulang (?t= berganti tiap menit). Isi lengkap baru
-# diunduh kalau versinya lebih baru daripada yang tertanam di file.
-(HASIL / "versi.js").write_text(f"window.LADV={versi};\n")
+# hasil/terbaru.json (dibuat GitHub Action) berisi nomor versi dan kode commit isi terbaru.
+# Setiap halaman dibuka, penanda itu dibaca langsung dari GitHub. Kalau lebih baru daripada isi
+# yang tertanam, isinya diunduh dari alamat khusus commit itu, jadi salinan lama tidak terpakai.
+CARI = """function LADcari(v,jadi){
+var t={v:v},n=2,sudah=0,K='lad-terbaru',R='%s',P='/hasil/terbaru.json?t='+Math.floor(Date.now()/6e4);
+function baik(d){if(d&&d.v>t.v&&/^[0-9a-f]{40}$/.test(d.sha))t=d}
+function selesai(){if(sudah)return;sudah=1;try{if(t.sha)localStorage.setItem(K,JSON.stringify(t))}catch(e){}jadi(t)}
+function ambil(u,utama){fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){baik(d);if(utama)selesai()}).catch(function(){}).then(function(){if(!--n)selesai()})}
+try{baik(JSON.parse(localStorage.getItem(K)))}catch(e){}
+ambil('https://raw.githubusercontent.com/'+R+'/main'+P,1);ambil('https://cdn.jsdelivr.net/gh/'+R+'@main'+P);
+setTimeout(selesai,3500)}
+function LADunduh(v,berkas,ada,tidak){LADcari(v,function(t){if(!t.sha)return tidak();
+var s=document.createElement('script');s.onload=ada;s.onerror=tidak;s.src='https://cdn.jsdelivr.net/gh/%s@'+t.sha+'/hasil/'+berkas;document.head.appendChild(s)})}""" % (REPO, REPO)
 
-
-def panggil(berkas, tanda):
-    return "document.write('<script src=\"" + CDN + berkas + "?" + tanda + "+'\"></'+'script>')"
-
-
-CEK = panggil("versi.js", "t='+Math.floor(Date.now()/6e4)")
 SINKRON = """<script>
 // Mengambil isi terbaru dari GitHub. Tanpa internet, isi di file ini yang dipakai.
-""" + CEK + """
+%s
+(function(e){function buka(){e.style.visibility=''}
+e.style.visibility='hidden';setTimeout(buka,9000);LADunduh(%d,'pasang.js',function(){},buka)})(document.documentElement);
 </script>
-<script>
-if(window.LADV>%d)(function(d){var e=d.documentElement,s=d.createElement('script'),buka=function(){e.style.visibility=''};
-e.style.visibility='hidden';setTimeout(buka,8000);s.onerror=buka;
-s.src='%spasang.js?v='+LADV+'-'+Math.floor(Date.now()/36e5);d.head.appendChild(s)})(document);
-</script>
-</head>""" % (versi, CDN)
+</head>""" % (CARI, versi)
 (HASIL / "portal-tad.html").write_text(mandiri.replace("</head>", SINKRON, 1), encoding="utf-8")
 (HASIL / "pasang.js").write_text(f"""// Portal TAD Indonesia, versi {versi}
 (function(){{
@@ -120,14 +121,20 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 # ---------- tema Blogspot ----------
 # Isi lengkap tetap ada di dalam tema sebagai cadangan. Kalau isi di GitHub lebih baru, isi itu yang dipakai.
-ganti = """var BARU=window.LAD&&LAD.v>%d?LAD:null;
-if(BARU){var s=document.getElementById('page-skin-1');if(s){if(s.sheet)s.sheet.disabled=true;s.disabled=true}
+ganti = CARI + """
+var BARU=null,LADq=[],LADok=0;
+function LADisi(i,h){LADq.push(function(){if(BARU)document.getElementById(i).innerHTML=BARU[h]})}
+function LADjalan(h,f){LADq.push(function(){if(!BARU)return f();var s=document.createElement('script');s.textContent=BARU[h];document.body.appendChild(s)})}
+function LADmulai(){if(LADok)return;LADok=1;
+if(window.LAD&&LAD.v>%d){BARU=LAD;var s=document.getElementById('page-skin-1');if(s){if(s.sheet)s.sheet.disabled=true;s.disabled=true}
 var c=document.createElement('style');c.textContent=BARU.css;document.head.appendChild(c)}
-function LADisi(i,h){if(BARU)document.getElementById(i).innerHTML=BARU[h]}
-function LADjalan(h,f){if(!BARU)return f();var s=document.createElement('script');s.textContent=BARU[h];document.body.appendChild(s)}""" % versi
+function jalan(){try{LADq.forEach(function(f){f()})}finally{document.documentElement.style.visibility='';var h=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(h)h.scrollIntoView()}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',jalan);else jalan()}
+document.documentElement.style.visibility='hidden';setTimeout(LADmulai,9000);
+LADunduh(%d,'blogspot.js',LADmulai,LADmulai);""" % (versi, versi)
 skrip_artikel = """// Menu Artikel muncul sendiri kalau blog sudah punya postingan.
-fetch('/feeds/posts/summary?alt=json&max-results=1').then(function(r){return r.json()}).then(function(d){
-if(d.feed.entry&&d.feed.entry.length)document.getElementById('art').hidden=false}).catch(function(){});"""
+LADq.push(function(){fetch('/feeds/posts/summary?alt=json&max-results=1').then(function(r){return r.json()}).then(function(d){
+if(d.feed.entry&&d.feed.entry.length)document.getElementById('art').hidden=false}).catch(function(){})});"""
 
 
 def cdata(s):
@@ -150,8 +157,6 @@ tema = f"""<?xml version="1.0" encoding="UTF-8" ?>
 ]]></b:skin>
 <b:if cond='data:view.isHomepage'><meta content='https://cdn.jsdelivr.net/gh/kelpln/loker-alih-daya@main/gambar/og.png' property='og:image'/><meta content='summary_large_image' name='twitter:card'/><style>#artikel{{display:none}}</style></b:if>
 {cdata(skrip_awal)}
-{cdata(CEK)}
-{cdata("if(window.LADV>%d)" % versi + panggil("blogspot.js", "v='+LADV+'-'+Math.floor(Date.now()/36e5)"))}
 {cdata(ganti)}
 </head>
 <body>

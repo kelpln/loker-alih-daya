@@ -11,7 +11,7 @@ Portal untuk tenaga alih daya (TAD) di seluruh Indonesia: 83 perusahaan outsourc
 | `gambar/og.png` | Gambar pratinjau saat tautan dibagikan |
 | `hasil/tema-blogspot.xml` | Tema Blogspot, cukup dipasang sekali |
 | `hasil/blogspot.js` | Isi terbaru yang dibaca tema Blogspot |
-| `hasil/pasang.js`, `hasil/versi.js` | Isi terbaru dan penanda versinya |
+| `hasil/pasang.js`, `hasil/terbaru.json` | Isi terbaru untuk file HTML, dan penanda versinya |
 | `hasil/portal-tad.html` | Satu file HTML yang mengambil isi terbaru sendiri |
 | `alat/buat.py` | Membuat isi folder `hasil/` |
 | `alat/periksa_tautan.py` | Memeriksa semua tautan di situs |

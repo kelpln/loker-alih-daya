@@ -11,33 +11,38 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install pillow
       - run: python3 alat/buat.py
-      - name: Simpan kalau ada yang berubah
+      - name: Simpan isi, lalu buat penanda versinya
         run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A hasil
-          if ! git diff --cached --quiet; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Perbarui isi folder hasil"
-            git push
-          fi
-      - name: Segarkan salinan yang dibaca Blogspot, lalu pastikan sudah baru
-        run: |
-          alamat=gh/kelpln/loker-alih-daya@main
+          git diff --cached --quiet || git commit -m "Perbarui isi folder hasil"
+          sha=$(git log -1 --format=%H -- hasil/blogspot.js)
           versi=$(python3 -c "import json;print(json.load(open('hasil/versi.json'))['versi'])")
-          segarkan() { for f in "$@"; do curl -fsS -o /dev/null "https://purge.jsdelivr.net/$alamat/$f"; done; }
-          ambil() { curl -fsS "https://cdn.jsdelivr.net/$alamat/hasil/$1?t=$(date +%s)"; }
-          for n in $(seq 1 15); do
-            segarkan hasil/pasang.js hasil/blogspot.js hasil/versi.json gambar/og.png
-            sleep 10
-            if ambil pasang.js | grep -q "versi $versi" && ambil blogspot.js | grep -q "\"v\": $versi"; then
-              # penanda versi disegarkan terakhir, setelah isinya pasti sudah baru
-              segarkan hasil/versi.js; sleep 5
-              if ambil versi.js | grep -q "$versi"; then echo "Blogspot sudah membaca versi $versi"; exit 0; fi
-            fi
+          echo "{\"v\": $versi, \"sha\": \"$sha\"}" > hasil/terbaru.json
+          git add hasil/terbaru.json
+          git diff --cached --quiet || git commit -m "Tandai isi terbaru"
+          git push
+      - name: Pastikan Blogspot bisa membaca isi terbaru
+        run: |
+          repo=kelpln/loker-alih-daya
+          sha=$(python3 -c "import json;print(json.load(open('hasil/terbaru.json'))['sha'])")
+          # tema versi lama masih membaca alamat ini
+          curl -fsS -o /dev/null "https://purge.jsdelivr.net/gh/$repo@main/hasil/blogspot.js" || true
+          for n in $(seq 1 24); do
+            a=0; b=0; c=0
+            curl -fsS "https://raw.githubusercontent.com/$repo/main/hasil/terbaru.json?t=$(date +%s)" | grep -q "$sha" && a=1
+            curl -fsS -o /dev/null "https://cdn.jsdelivr.net/gh/$repo@$sha/hasil/blogspot.js" && b=1
+            curl -fsS -o /dev/null "https://cdn.jsdelivr.net/gh/$repo@$sha/hasil/pasang.js" && c=1
+            echo "percobaan $n: penanda $a, isi tema $b, isi HTML $c"
+            [ $a$b$c = 111 ] && exit 0
+            sleep 15
           done
-          echo "Salinan di jsDelivr belum berganti"; exit 1
+          exit 1
