@@ -1,6 +1,6 @@
 # Portal TAD Indonesia
 
-Portal untuk tenaga alih daya (TAD) di seluruh Indonesia: 83 perusahaan outsourcing dan halaman lowongannya, hak TAD menurut UU 27/2026, UMP 2027 di 38 provinsi, UMK 2027 di 229 kabupaten dan kota, penghitung lembur dan THR, tanya jawab, serta cara melapor.
+Portal untuk tenaga alih daya (TAD) di seluruh Indonesia: 83 perusahaan outsourcing dan halaman lowongannya, hak TAD dan dasar hukum menurut UU 27/2026 beserta aturan turunannya, UMP 2027 di 38 provinsi, UMK 2027 di 514 kabupaten dan kota, penghitung lembur dan THR, tanya jawab, serta cara melapor.
 
 ## Isi
 
