@@ -1,6 +1,6 @@
 # Portal TAD Indonesia
 
-Portal untuk tenaga alih daya (TAD) di seluruh Indonesia: 83 perusahaan outsourcing dan halaman lowongannya, hak TAD menurut UU 27/2026, upah minimum 2027 di 38 provinsi, penghitung lembur dan THR, tanya jawab, serta cara melapor.
+Portal untuk tenaga alih daya (TAD) di seluruh Indonesia: 83 perusahaan outsourcing dan halaman lowongannya, hak TAD menurut UU 27/2026, UMP 2027 di 38 provinsi, UMK 2027 di 229 kabupaten dan kota, penghitung lembur dan THR, tanya jawab, serta cara melapor.
 
 ## Isi
 
@@ -8,10 +8,13 @@ Portal untuk tenaga alih daya (TAD) di seluruh Indonesia: 83 perusahaan outsourc
 | --- | --- |
 | `index.html` | Sumber utama. Semua perubahan dilakukan di sini |
 | `logo/` | Logo 50 perusahaan |
+| `gambar/og.png` | Gambar pratinjau saat tautan dibagikan |
 | `hasil/tema-blogspot.xml` | Tema Blogspot, cukup dipasang sekali |
 | `hasil/blogspot.js` | Isi terbaru yang dibaca tema Blogspot |
 | `hasil/portal-tad.html` | Satu file HTML dengan logo di dalamnya |
 | `alat/buat.py` | Membuat isi folder `hasil/` |
+| `alat/periksa_tautan.py` | Memeriksa semua tautan di situs |
+| `.github/workflows/tautan.yml` | Menjalankan pemeriksa tautan setiap Senin |
 | `.github/workflows/perbarui.yml` | Menjalankan `alat/buat.py` setiap ada perubahan |
 
 ## Memasang di Blogspot
@@ -28,7 +31,7 @@ Buka `index.html`, lalu ubah bagian yang perlu:
 
 - `const P=[…]` daftar perusahaan. Tambahkan di akhir, karena `J` memakai urutannya.
 - `const J=[…]` contoh lowongan.
-- `const UMP=[…]` upah minimum provinsi.
+- `const UMP=[…]` upah minimum provinsi, `const UMK=…` upah minimum kabupaten dan kota.
 - `<section … id="hak">` hak TAD, `id="tanya"` tanya jawab, `id="aman"` tips dan cara melapor.
 
 Simpan. GitHub membuat ulang isi `hasil/` dalam beberapa menit.

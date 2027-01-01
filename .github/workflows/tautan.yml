@@ -1,0 +1,15 @@
+name: Periksa tautan
+on:
+  schedule:
+    - cron: "17 2 * * 1"
+  workflow_dispatch:
+  push:
+    paths: [alat/periksa_tautan.py]
+permissions:
+  contents: read
+jobs:
+  periksa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 alat/periksa_tautan.py

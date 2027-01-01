@@ -46,7 +46,7 @@ mandiri = re.sub(r'"(logo/[\w.-]+)"', tanam, html)
 
 def xhtml(s):
     """Rapikan HTML supaya sah sebagai XML."""
-    s = re.sub(r"<(\w[^<>]*?)\s(hidden|selected|checked|disabled|open)(?=[\s>])", r'<\1 \2="\2"', s)
+    s = re.sub(r"<(\w[^<>]*?)\s(hidden|selected|checked|disabled|open|novalidate)(?=[\s>])", r'<\1 \2="\2"', s)
     return re.sub(r"<(input|br|img|meta|link|hr)\b([^<>]*?)/?>", r"<\1\2/>", s)
 
 
@@ -61,7 +61,7 @@ badan = antara(mandiri, "<body>", "</body>")
 markup, skrip = badan[:badan.index("<script>")], antara(badan, "<script>", "</script>").strip()
 
 artikel = '<a hidden="hidden" href="/search" id="art">Artikel</a>'
-beranda = xhtml(markup.strip()).replace('<button id="md"', artikel + '<button id="md"', 1)
+beranda = xhtml(markup.strip()).replace("Tips &amp; lapor</a>", "Tips &amp; lapor</a>" + artikel, 1)
 menu = beranda[beranda.index('<div class="head">'):beranda.index("</nav></div>") + 12]
 menu = menu.replace('href="#', 'href="/#').replace("<b>Portal TAD Indonesia</b>", '<b><a href="/">Portal TAD Indonesia</a></b>')
 kaki = beranda[beranda.index("<footer"):beranda.index("</footer>") + 9]
@@ -79,12 +79,7 @@ nav b a,nav b a:hover{color:inherit;font-size:inherit;padding:0;text-decoration:
 #artikel svg{width:22px;height:22px;fill:currentColor}#artikel .comment-thread ol{padding:0;list-style:none}
 body#layout #lad,body#layout #ladf{display:none}body#layout #artikel{display:block!important}
 """
-skrip_menu = """(function(){
-var e=document.documentElement,b=document.getElementById('md');
-function t(d){if(d)e.setAttribute('data-mode','dark');else e.removeAttribute('data-mode');b.setAttribute('aria-pressed',d);b.lastElementChild.textContent=d?'Mode terang':'Mode gelap'}
-t(e.getAttribute('data-mode')==='dark');
-b.onclick=function(){var d=e.getAttribute('data-mode')!=='dark';t(d);try{localStorage.setItem('lad-mode',d?'dark':'light')}catch(x){}};
-})();"""
+skrip_menu = antara(skrip, "/*menu*/", "/*akhir menu*/").strip()
 
 (HASIL / "portal-tad.html").write_text(mandiri, encoding="utf-8")
 for usang in ("loker-alih-daya.html",):
