@@ -11,6 +11,8 @@ Portal untuk tenaga alih daya (TAD) di seluruh Indonesia: 83 perusahaan outsourc
 | `gambar/og.png` | Gambar pratinjau saat tautan dibagikan |
 | `hasil/tema-blogspot.xml` | Tema Blogspot, cukup dipasang sekali |
 | `hasil/blogspot.js` | Isi terbaru yang dibaca tema Blogspot |
+| `hasil/tempel-di-blogspot.html` | Kode yang ditempel sekali di postingan Blogspot |
+| `hasil/pasang.js` | Isi terbaru yang dibaca kode tempel itu |
 | `hasil/portal-tad.html` | Satu file HTML dengan logo di dalamnya |
 | `alat/buat.py` | Membuat isi folder `hasil/` |
 | `alat/periksa_tautan.py` | Memeriksa semua tautan di situs |
@@ -18,6 +20,17 @@ Portal untuk tenaga alih daya (TAD) di seluruh Indonesia: 83 perusahaan outsourc
 | `.github/workflows/perbarui.yml` | Menjalankan `alat/buat.py` setiap ada perubahan |
 
 ## Memasang di Blogspot
+
+Pilih salah satu cara.
+
+**Cara 1: satu postingan, tema blog tetap.** Cocok untuk blog yang sudah punya artikel lain.
+
+1. Buka postingan di Blogger, ganti ke **Tampilan HTML**, hapus isi lamanya.
+2. Tempel isi `hasil/tempel-di-blogspot.html`, lalu **Perbarui**.
+
+Postingan itu menampilkan portal satu layar penuh dan selalu mengambil isi terbaru dari GitHub.
+
+**Cara 2: seluruh blog menjadi portal.**
 
 1. Buka Blogger, menu **Tema**, klik panah di samping **Sesuaikan**, lalu **Cadangkan**.
 2. Dari panah yang sama pilih **Pulihkan**, lalu unggah `hasil/tema-blogspot.xml`.
