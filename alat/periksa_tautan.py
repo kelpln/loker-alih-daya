@@ -1,7 +1,8 @@
 """Memeriksa semua tautan di index.html.
 
 Jalankan: python3 alat/periksa_tautan.py
-Hasilnya tiga kelompok: RUSAK (halaman tidak ada atau situs mati), CEK MANUAL
+Hasilnya empat kelompok: RUSAK (halaman tidak ada atau situs mati), DITUTUP
+(lowongannya sudah ditutup), CEK MANUAL
 (situs menolak pemeriksa otomatis, biasanya tetap terbuka di browser), dan BAIK.
 """
 import concurrent.futures as cf
@@ -25,7 +26,8 @@ def periksa(u):
             with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=25) as r:
                 isi = r.read(200000).decode("utf-8", "replace")
                 t = re.search(r"<title[^>]*>(.*?)</title>", isi, re.S | re.I)
-                return "BAIK", u, r.status, r.geturl(), html.unescape(t[1]).strip()[:70] if t else ""
+                judul = html.unescape(t[1]).strip() if t else ""
+                return ("DITUTUP" if "(Closed)" in judul else "BAIK"), u, r.status, r.geturl(), judul[:70]
         except urllib.error.HTTPError as e:
             if e.code in (404, 410):
                 return "RUSAK", u, e.code, "", ""
@@ -40,10 +42,10 @@ def periksa(u):
 
 with cf.ThreadPoolExecutor(12) as p:
     hasil = sorted(p.map(periksa, daftar))
-for k in ("RUSAK", "CEK MANUAL", "BAIK"):
+for k in ("RUSAK", "DITUTUP", "CEK MANUAL", "BAIK"):
     x = [h for h in hasil if h[0] == k]
     print(f"\n{k}: {len(x)}")
     for h in x:
         print("  " + " | ".join(str(i) for i in h[1:] if i))
-if any(h[0] == "RUSAK" for h in hasil):
+if any(h[0] in ("RUSAK", "DITUTUP") for h in hasil):
     raise SystemExit(1)
