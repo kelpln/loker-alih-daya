@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Membuat isi folder hasil/ dari index.html dan folder logo/.
 
-  hasil/portal-tad.html      satu file HTML, logo sudah tertanam
+  hasil/portal-tad.html      satu file HTML yang mengambil isi terbaru sendiri
   hasil/tema-blogspot.xml    tema Blogspot, cukup dipasang sekali
   hasil/blogspot.js          isi terbaru yang dibaca tema Blogspot
-  hasil/pasang.js            portal lengkap untuk satu postingan atau halaman Blogspot
-  hasil/tempel-di-blogspot.html  kode yang ditempel sekali di postingan itu
+  hasil/pasang.js            isi terbaru yang dibaca portal-tad.html
+  hasil/versi.js             penanda versi yang dicek setiap halaman dibuka
   hasil/versi.json           nomor versi
 
 GitHub menjalankan skrip ini sendiri setiap index.html atau logo berubah.
@@ -18,7 +18,7 @@ from PIL import Image
 
 AKAR = Path(__file__).resolve().parent.parent
 HASIL = AKAR / "hasil"
-SUMBER = "https://cdn.jsdelivr.net/gh/kelpln/loker-alih-daya@main/hasil/blogspot.js"
+CDN = "https://cdn.jsdelivr.net/gh/kelpln/loker-alih-daya@main/hasil/"
 html = (AKAR / "index.html").read_text(encoding="utf-8")
 
 # ---------- versi: hanya naik kalau sumbernya berubah ----------
@@ -83,36 +83,40 @@ body#layout #lad,body#layout #ladf{display:none}body#layout #artikel{display:blo
 """
 skrip_menu = antara(skrip, "/*menu*/", "/*akhir menu*/").strip()
 
-(HASIL / "portal-tad.html").write_text(mandiri, encoding="utf-8")
-for usang in ("loker-alih-daya.html",):
+for usang in ("loker-alih-daya.html", "tempel-di-blogspot.html"):
     (HASIL / usang).unlink(missing_ok=True)
 paket = {"v": versi, "css": css.strip(), "beranda": beranda, "menu": menu, "kaki": kaki, "skrip": skrip, "skripMenu": skrip_menu}
 (HASIL / "blogspot.js").write_text("window.LAD=" + json.dumps(paket, ensure_ascii=False).replace("</", "<\\/") + ";\n", encoding="utf-8")
 
-# ---------- satu postingan di blog yang temanya tetap ----------
-# Kode tempel memanggil pasang.js, lalu pasang.js menampilkan portal satu layar penuh.
-# ?t= berganti tiap 10 menit supaya browser tidak memakai salinan lama.
-halaman = mandiri.replace("Tips &amp; lapor</a>", 'Tips &amp; lapor</a><a href="/">Blog</a>', 1)
-assert 'href="/">Blog' in halaman
+# ---------- sinkron ----------
+# versi.js sangat kecil dan selalu diminta ulang (?t= berganti tiap menit). Isi lengkap baru
+# diunduh kalau versinya lebih baru daripada yang tertanam di file.
+(HASIL / "versi.js").write_text(f"window.LADV={versi};\n")
+
+
+def panggil(berkas, tanda):
+    return "document.write('<script src=\"" + CDN + berkas + "?" + tanda + "+'\"></'+'script>')"
+
+
+CEK = panggil("versi.js", "t='+Math.floor(Date.now()/6e4)")
+SINKRON = """<script>
+// Mengambil isi terbaru dari GitHub. Tanpa internet, isi di file ini yang dipakai.
+""" + CEK + """
+</script>
+<script>
+if(window.LADV>%d)(function(d){var e=d.documentElement,s=d.createElement('script'),buka=function(){e.style.visibility=''};
+e.style.visibility='hidden';setTimeout(buka,8000);s.onerror=buka;
+s.src='%spasang.js?v='+LADV+'-'+Math.floor(Date.now()/36e5);d.head.appendChild(s)})(document);
+</script>
+</head>""" % (versi, CDN)
+(HASIL / "portal-tad.html").write_text(mandiri.replace("</head>", SINKRON, 1), encoding="utf-8")
 (HASIL / "pasang.js").write_text(f"""// Portal TAD Indonesia, versi {versi}
 (function(){{
-var H={json.dumps(halaman, ensure_ascii=False).replace("</", "<" + chr(92) + "/").replace("<!--", "<" + chr(92) + "u0021--")};
+var H={json.dumps(mandiri, ensure_ascii=False).replace("</", "<" + chr(92) + "/").replace("<!--", "<" + chr(92) + "u0021--")};
 function tampil(){{document.open();document.write(H);document.close();document.documentElement.setAttribute('data-versi','{versi}')}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){{setTimeout(tampil,0)}});else tampil();
 }})();
 """, encoding="utf-8")
-(HASIL / "tempel-di-blogspot.html").write_text("""<p><img alt="Portal TAD Indonesia" src="https://cdn.jsdelivr.net/gh/kelpln/loker-alih-daya@main/gambar/og.png" style="height:auto;max-width:100%" /></p>
-<p>Portal TAD Indonesia memuat lowongan di 83 perusahaan outsourcing, hak tenaga alih daya menurut UU 27/2026, UMP dan UMK 2027, serta penghitung lembur dan THR.</p>
-<script>
-(function(d,l){
-if(!/\\/p\\/|\\/\\d{4}\\/\\d\\d\\//.test(l.pathname))return;
-var e=d.documentElement,s=d.createElement('script'),buka=function(){e.style.visibility=''};
-e.style.visibility='hidden';setTimeout(buka,6000);s.onerror=buka;
-s.src='https://cdn.jsdelivr.net/gh/kelpln/loker-alih-daya@main/hasil/pasang.js?t='+Math.floor(Date.now()/6e5);
-d.head.appendChild(s);
-})(document,location);
-</script>
-""".replace(chr(92) * 2, chr(92)), encoding="utf-8")
 
 # ---------- tema Blogspot ----------
 # Isi lengkap tetap ada di dalam tema sebagai cadangan. Kalau isi di GitHub lebih baru, isi itu yang dipakai.
@@ -144,9 +148,10 @@ tema = f"""<?xml version="1.0" encoding="UTF-8" ?>
 /* Portal TAD Indonesia: tema Blogspot */
 {css.strip()}
 ]]></b:skin>
-<b:if cond='data:view.isHomepage'><style>#artikel{{display:none}}</style></b:if>
+<b:if cond='data:view.isHomepage'><meta content='https://cdn.jsdelivr.net/gh/kelpln/loker-alih-daya@main/gambar/og.png' property='og:image'/><meta content='summary_large_image' name='twitter:card'/><style>#artikel{{display:none}}</style></b:if>
 {cdata(skrip_awal)}
-{cdata("document.write('<script src=" + chr(34) + SUMBER + "?t='+Math.floor(Date.now()/6e5)+'" + chr(34) + "></'+'script>')")}
+{cdata(CEK)}
+{cdata("if(window.LADV>%d)" % versi + panggil("blogspot.js", "v='+LADV+'-'+Math.floor(Date.now()/36e5)"))}
 {cdata(ganti)}
 </head>
 <body>

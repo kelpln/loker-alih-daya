@@ -162,9 +162,9 @@ footer.band{padding-block:32px}footer .in{display:grid;grid-template-columns:min
 @media(min-width:1141px){body{font-size:15px}#up{display:none}}
 @media(max-width:1140px){#crew{grid-template-columns:minmax(0,1fr)}#crew button{min-height:44px}.co{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.go{grid-column:2;max-width:300px;margin-left:82px}.bar{grid-template-columns:repeat(2,minmax(0,1fr))}.bar .s{grid-column:1/-1}.bar #sv{grid-column:1/-1}.hd{grid-template-columns:minmax(0,1fr)}.rf{grid-template-columns:226px minmax(0,1fr);gap:28px 32px}
 .lp{grid-template-columns:repeat(2,minmax(0,1fr))}.lp>li:nth-child(3){padding-left:0;border-left:0}.lp>li:nth-child(n+3){border-top:1px solid var(--line)}.lp>li:nth-child(2){padding-right:0}}
-@media(max-width:940px){nav{min-height:54px;gap:8px}#mn{display:block;min-height:40px;padding:0 13px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-size:14px;font-weight:600}
-#mu{display:none;position:absolute;left:0;right:0;top:100%;padding:4px max(5vw,18px) 14px;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;background:var(--bg);border-bottom:1px solid var(--ink)}#mu.on{display:grid}#mu a{padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
-.ht{grid-template-columns:minmax(0,1fr)}.hk{border-left:0;border-top:1px solid var(--line)}
+@media(max-width:1090px){nav{min-height:54px;gap:8px}#mn{display:block;min-height:40px;padding:0 13px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-size:14px;font-weight:600}
+#mu{display:none;position:absolute;left:0;right:0;top:100%;padding:4px max(5vw,18px) 14px;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;background:var(--bg);border-bottom:1px solid var(--ink)}#mu.on{display:grid}#mu a{padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}}
+@media(max-width:940px){.ht{grid-template-columns:minmax(0,1fr)}.hk{border-left:0;border-top:1px solid var(--line)}
 .rf{grid-template-columns:minmax(0,1fr);gap:0}.sd{position:static}.sd .kt{display:flex;gap:8px;overflow-x:auto;margin-inline:calc(-1*max(5vw,18px));padding:2px max(5vw,18px) 6px;scrollbar-width:none}.sd .kt button{flex:none;min-height:42px;padding:0 13px;border:1px solid var(--line);border-radius:var(--r);background:var(--sf);gap:8px}.sd .kt [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:500}.sd .kt [aria-pressed=true] span{color:inherit}}
 @media(max-width:700px){.top,.co,footer .in,.fx,.tp{grid-template-columns:minmax(0,1fr)}.go{grid-column:1;max-width:none;margin:2px 0 0}.co{padding:24px 0}.go button{width:48px}.go a,.go button{min-height:48px}
 .fx li+li{padding-left:0;border-left:0;border-top:1px solid var(--line)}.fx li{padding-right:0}
@@ -190,6 +190,15 @@ a,button,summary::after{transition:background-color .15s,border-color .15s,color
 body.cetak>*{display:none!important}body.cetak>#cetak{display:block!important;font-size:11pt;line-height:1.45}#cetak h1{font-size:18pt}#cetak h2{font-size:13pt;margin-top:16pt}#cetak table{width:100%;margin:8pt 0;border-collapse:collapse}#cetak th,#cetak td{padding:5pt 10pt 5pt 0;border-bottom:1px solid #bbb;text-align:left;vertical-align:top}#cetak tr{break-inside:avoid}#cetak p{max-width:none;margin:4pt 0}}
 </style>
 <script>try{if(localStorage.getItem('lad-mode')==='dark')document.documentElement.dataset.mode='dark'}catch(e){}</script>
+<script>
+// Mengambil isi terbaru dari GitHub. Tanpa internet, isi di file ini yang dipakai.
+document.write('<script src="https://cdn.jsdelivr.net/gh/kelpln/loker-alih-daya@main/hasil/versi.js?t='+Math.floor(Date.now()/6e4)+'"></'+'script>')
+</script>
+<script>
+if(window.LADV>1798815667)(function(d){var e=d.documentElement,s=d.createElement('script'),buka=function(){e.style.visibility=''};
+e.style.visibility='hidden';setTimeout(buka,8000);s.onerror=buka;
+s.src='https://cdn.jsdelivr.net/gh/kelpln/loker-alih-daya@main/hasil/pasang.js?v='+LADV+'-'+Math.floor(Date.now()/36e5);d.head.appendChild(s)})(document);
+</script>
 </head>
 <body>
 <a class="lw" href="#portal">Lompat ke isi</a>

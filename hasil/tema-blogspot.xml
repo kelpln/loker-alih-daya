@@ -150,9 +150,9 @@ footer.band{padding-block:32px}footer .in{display:grid;grid-template-columns:min
 @media(min-width:1141px){body{font-size:15px}#up{display:none}}
 @media(max-width:1140px){#crew{grid-template-columns:minmax(0,1fr)}#crew button{min-height:44px}.co{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.go{grid-column:2;max-width:300px;margin-left:82px}.bar{grid-template-columns:repeat(2,minmax(0,1fr))}.bar .s{grid-column:1/-1}.bar #sv{grid-column:1/-1}.hd{grid-template-columns:minmax(0,1fr)}.rf{grid-template-columns:226px minmax(0,1fr);gap:28px 32px}
 .lp{grid-template-columns:repeat(2,minmax(0,1fr))}.lp>li:nth-child(3){padding-left:0;border-left:0}.lp>li:nth-child(n+3){border-top:1px solid var(--line)}.lp>li:nth-child(2){padding-right:0}}
-@media(max-width:940px){nav{min-height:54px;gap:8px}#mn{display:block;min-height:40px;padding:0 13px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-size:14px;font-weight:600}
-#mu{display:none;position:absolute;left:0;right:0;top:100%;padding:4px max(5vw,18px) 14px;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;background:var(--bg);border-bottom:1px solid var(--ink)}#mu.on{display:grid}#mu a{padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
-.ht{grid-template-columns:minmax(0,1fr)}.hk{border-left:0;border-top:1px solid var(--line)}
+@media(max-width:1090px){nav{min-height:54px;gap:8px}#mn{display:block;min-height:40px;padding:0 13px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-size:14px;font-weight:600}
+#mu{display:none;position:absolute;left:0;right:0;top:100%;padding:4px max(5vw,18px) 14px;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;background:var(--bg);border-bottom:1px solid var(--ink)}#mu.on{display:grid}#mu a{padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}}
+@media(max-width:940px){.ht{grid-template-columns:minmax(0,1fr)}.hk{border-left:0;border-top:1px solid var(--line)}
 .rf{grid-template-columns:minmax(0,1fr);gap:0}.sd{position:static}.sd .kt{display:flex;gap:8px;overflow-x:auto;margin-inline:calc(-1*max(5vw,18px));padding:2px max(5vw,18px) 6px;scrollbar-width:none}.sd .kt button{flex:none;min-height:42px;padding:0 13px;border:1px solid var(--line);border-radius:var(--r);background:var(--sf);gap:8px}.sd .kt [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:500}.sd .kt [aria-pressed=true] span{color:inherit}}
 @media(max-width:700px){.top,.co,footer .in,.fx,.tp{grid-template-columns:minmax(0,1fr)}.go{grid-column:1;max-width:none;margin:2px 0 0}.co{padding:24px 0}.go button{width:48px}.go a,.go button{min-height:48px}
 .fx li+li{padding-left:0;border-left:0;border-top:1px solid var(--line)}.fx li{padding-right:0}
@@ -189,7 +189,7 @@ nav b a,nav b a:hover{color:inherit;font-size:inherit;padding:0;text-decoration:
 #artikel svg{width:22px;height:22px;fill:currentColor}#artikel .comment-thread ol{padding:0;list-style:none}
 body#layout #lad,body#layout #ladf{display:none}body#layout #artikel{display:block!important}
 ]]></b:skin>
-<b:if cond='data:view.isHomepage'><style>#artikel{display:none}</style></b:if>
+<b:if cond='data:view.isHomepage'><meta content='https://cdn.jsdelivr.net/gh/kelpln/loker-alih-daya@main/gambar/og.png' property='og:image'/><meta content='summary_large_image' name='twitter:card'/><style>#artikel{display:none}</style></b:if>
 <script>
 //<![CDATA[
 try{if(localStorage.getItem('lad-mode')==='dark')document.documentElement.dataset.mode='dark'}catch(e){}
@@ -197,12 +197,17 @@ try{if(localStorage.getItem('lad-mode')==='dark')document.documentElement.datase
 </script>
 <script>
 //<![CDATA[
-document.write('<script src="https://cdn.jsdelivr.net/gh/kelpln/loker-alih-daya@main/hasil/blogspot.js?t='+Math.floor(Date.now()/6e5)+'"></'+'script>')
+document.write('<script src="https://cdn.jsdelivr.net/gh/kelpln/loker-alih-daya@main/hasil/versi.js?t='+Math.floor(Date.now()/6e4)+'"></'+'script>')
 //]]>
 </script>
 <script>
 //<![CDATA[
-var BARU=window.LAD&&LAD.v>1798815410?LAD:null;
+if(window.LADV>1798815667)document.write('<script src="https://cdn.jsdelivr.net/gh/kelpln/loker-alih-daya@main/hasil/blogspot.js?v='+LADV+'-'+Math.floor(Date.now()/36e5)+'"></'+'script>')
+//]]>
+</script>
+<script>
+//<![CDATA[
+var BARU=window.LAD&&LAD.v>1798815667?LAD:null;
 if(BARU){var s=document.getElementById('page-skin-1');if(s){if(s.sheet)s.sheet.disabled=true;s.disabled=true}
 var c=document.createElement('style');c.textContent=BARU.css;document.head.appendChild(c)}
 function LADisi(i,h){if(BARU)document.getElementById(i).innerHTML=BARU[h]}

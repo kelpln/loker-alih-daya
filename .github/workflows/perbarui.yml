@@ -29,13 +29,15 @@ jobs:
         run: |
           alamat=gh/kelpln/loker-alih-daya@main
           versi=$(python3 -c "import json;print(json.load(open('hasil/versi.json'))['versi'])")
-          for n in $(seq 1 12); do
-            for f in hasil/pasang.js hasil/blogspot.js hasil/versi.json gambar/og.png; do
-              curl -fsS -o /dev/null "https://purge.jsdelivr.net/$alamat/$f"
-            done
+          segarkan() { for f in "$@"; do curl -fsS -o /dev/null "https://purge.jsdelivr.net/$alamat/$f"; done; }
+          ambil() { curl -fsS "https://cdn.jsdelivr.net/$alamat/hasil/$1?t=$(date +%s)"; }
+          for n in $(seq 1 15); do
+            segarkan hasil/pasang.js hasil/blogspot.js hasil/versi.json gambar/og.png
             sleep 10
-            if curl -fsS "https://cdn.jsdelivr.net/$alamat/hasil/pasang.js?t=$(date +%s)" | head -1 | grep -q "versi $versi"; then
-              echo "Blogspot sudah membaca versi $versi"; exit 0
+            if ambil pasang.js | grep -q "versi $versi" && ambil blogspot.js | grep -q "\"v\": $versi"; then
+              # penanda versi disegarkan terakhir, setelah isinya pasti sudah baru
+              segarkan hasil/versi.js; sleep 5
+              if ambil versi.js | grep -q "$versi"; then echo "Blogspot sudah membaca versi $versi"; exit 0; fi
             fi
           done
           echo "Salinan di jsDelivr belum berganti"; exit 1
