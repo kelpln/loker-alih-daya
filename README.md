@@ -1,43 +1,41 @@
-# Loker Alih Daya
+# Portal TAD Indonesia
 
-Direktori 83 perusahaan outsourcing (alih daya) di Indonesia beserta tautan halaman lowongannya. Pencari kerja bisa mencari posisi atau kota, menyaring menurut bidang, wilayah, dan status, lalu melamar di situs perusahaannya.
+Portal untuk tenaga alih daya (TAD) di seluruh Indonesia: 83 perusahaan outsourcing dan halaman lowongannya, hak TAD menurut UU 27/2026, upah minimum 2027 di 38 provinsi, penghitung lembur dan THR, tanya jawab, serta cara melapor.
 
 ## Isi
 
 | Berkas | Kegunaan |
 | --- | --- |
-| `index.html` | Sumber utama. Data, tampilan, dan skrip ada di sini |
-| `logo/` | Logo 50 perusahaan, dipakai oleh `index.html` |
-| `hasil/loker-alih-daya.html` | Satu file HTML, logo sudah tertanam. Bisa dibuka langsung atau diunggah ke hosting mana pun |
-| `hasil/tema-blogspot.xml` | Tema untuk Blogspot |
-| `alat/buat.py` | Membuat ulang isi `hasil/` dari `index.html` |
+| `index.html` | Sumber utama. Semua perubahan dilakukan di sini |
+| `logo/` | Logo 50 perusahaan |
+| `hasil/tema-blogspot.xml` | Tema Blogspot, cukup dipasang sekali |
+| `hasil/blogspot.js` | Isi terbaru yang dibaca tema Blogspot |
+| `hasil/portal-tad.html` | Satu file HTML dengan logo di dalamnya |
+| `alat/buat.py` | Membuat isi folder `hasil/` |
+| `.github/workflows/perbarui.yml` | Menjalankan `alat/buat.py` setiap ada perubahan |
 
 ## Memasang di Blogspot
 
-1. Buka Blogger, pilih blog, lalu menu **Tema**.
-2. Klik panah di samping **Sesuaikan**, pilih **Cadangkan**, dan simpan tema lama.
-3. Dari panah yang sama pilih **Pulihkan**, lalu unggah `hasil/tema-blogspot.xml`.
-4. Di menu itu juga, buka **Setelan seluler** dan pilih **Desktop**. Tampilannya sudah menyesuaikan layar HP.
+1. Buka Blogger, menu **Tema**, klik panah di samping **Sesuaikan**, lalu **Cadangkan**.
+2. Dari panah yang sama pilih **Pulihkan**, lalu unggah `hasil/tema-blogspot.xml`.
+3. Buka **Setelan seluler** dan pilih **Desktop**.
 
-Beranda menampilkan direktori. Postingan dan halaman statis tetap punya halamannya sendiri, dan menu **Artikel** muncul setelah ada postingan.
+Setelah tema ini terpasang, perubahan di GitHub ikut tampil di Blogspot tanpa memasang tema lagi. Syaratnya repositori ini tetap publik. Kalau GitHub sedang tidak bisa dibuka, Blogspot memakai isi yang tersimpan di dalam tema.
 
-Memasang tema mengganti tema lama. Gadget tema lama bisa hilang, jadi jangan lewati langkah 2.
+## Mengubah isi
 
-## Mengubah data
+Buka `index.html`, lalu ubah bagian yang perlu:
 
-Daftar perusahaan ada di `const P=[…]` dan contoh lowongan di `const J=[…]` dalam `index.html`. Perusahaan baru ditambahkan di akhir `P`, karena `J` memakai urutannya. Jumlah "83" dan angka status di teks halaman perlu diubah manual.
+- `const P=[…]` daftar perusahaan. Tambahkan di akhir, karena `J` memakai urutannya.
+- `const J=[…]` contoh lowongan.
+- `const UMP=[…]` upah minimum provinsi.
+- `<section … id="hak">` hak TAD, `id="tanya"` tanya jawab, `id="aman"` tips dan cara melapor.
 
-Untuk logo baru, simpan gambar persegi di `logo/`, lalu tambahkan nama perusahaan dan alamat gambarnya di `const LOGO`.
-
-Setelah itu jalankan:
-
-```
-pip install pillow
-python3 alat/buat.py
-```
+Simpan. GitHub membuat ulang isi `hasil/` dalam beberapa menit.
 
 ## Catatan
 
-- Data per 1 Januari 2027. Lowongan bisa sudah ditutup.
-- Situs ini independen dan tidak berafiliasi dengan perusahaan yang tercantum. Logo tetap milik masing-masing perusahaan.
+- Data, upah minimum, dan aturan diperiksa 1 Januari 2027. Aturan turunan UU 27/2026 masih menyusul.
+- Ringkasan hukum di sini bukan nasihat hukum.
+- Situs independen, tidak berafiliasi dengan pemerintah atau perusahaan yang tercantum. Logo milik masing-masing perusahaan.
 - Huruf: Schibsted Grotesk, lisensi SIL Open Font License 1.1.

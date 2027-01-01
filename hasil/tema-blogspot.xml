@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE html>
-<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='1.0.0' expr:dir='data:blog.languageDirection' lang='id' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='2.0.0' expr:dir='data:blog.languageDirection' lang='id' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
 <head>
 <meta content='width=device-width, initial-scale=1' name='viewport'/>
 <title><data:view.title.escaped/></title>
 <b:include data='blog' name='all-head-content'/>
 <link href='https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&amp;display=swap' rel='stylesheet'/>
 <b:skin><![CDATA[
-/* Loker Alih Daya: tema Blogspot */
-:root{color-scheme:only light!important;--bg:#FFFFFF;--sf:#FFFFFF;--tint:#FFF6E0;--ink:#18181B;--soft:#52525B;
+/* Portal TAD Indonesia: tema Blogspot */
+:root{color-scheme:only light!important;--bg:#FFFFFF;--sf:#FFFFFF;--tint:#FFF3D6;--mint:#E6F4F0;--ink:#18181B;--soft:#52525B;
 --line:rgb(24 24 27/.14);--ctl:#85858E;
 --act:#C7340C;--on:#FFFFFF;--r:6px;--gap:clamp(24px,4vw,64px)}
 .sales{--a:#FFBBA4;--b:#7A1E06}.cs{--a:#B3D2FF;--b:#0F3A7D}.kredit{--a:#FFDB66;--b:#553B00}
 .admin{--a:#C3E89A;--b:#25480E}.teknik{--a:#98E4D8;--b:#08443F}.ops{--a:#FFB9D4;--b:#6B1340}
-html[data-mode=dark]{color-scheme:only dark!important;--bg:#111111;--sf:#1A1A1A;--tint:#191816;--ink:#F4F4F5;--soft:#A9A9B2;
+html[data-mode=dark]{color-scheme:only dark!important;--bg:#111111;--sf:#1A1A1A;--tint:#1B1914;--mint:#131A18;--ink:#F4F4F5;--soft:#A9A9B2;
 --line:rgb(255 255 255/.15);--ctl:#75757E;
 --act:#FF8A6E;--on:#18181B;}
 html[data-mode=dark] .sales{--a:#7A260E;--b:#FFD2C4}html[data-mode=dark] .cs{--a:#143F82;--b:#CFE2FF}html[data-mode=dark] .kredit{--a:#5F4300;--b:#FFE9A6}
@@ -22,105 +22,136 @@ html[data-mode=dark] .admin{--a:#2C5213;--b:#DDF3C5}html[data-mode=dark] .teknik
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-weight:700;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,10.4vw,62px);line-height:1.05;letter-spacing:-.03em}
-h2{font-size:clamp(32px,4.6vw,56px);line-height:1.08;letter-spacing:-.03em}
-h3{font-size:clamp(23px,2.3vw,29px);line-height:1.12;letter-spacing:-.02em}
-p{margin:0;max-width:62ch;text-wrap:pretty}ul,dl,dd{margin:0;padding:0;list-style:none}a{color:var(--act);text-underline-offset:3px}
+.sales{--c:#E5562F}.cs{--c:#3373DB}.kredit{--c:#DDA012}.admin{--c:#64A032}.teknik{--c:#239A8B}.ops{--c:#D34688}
+h1{font-size:clamp(31px,3.2vw,44px);line-height:1.08;letter-spacing:-.03em}
+h2{font-size:clamp(25px,2.3vw,32px);line-height:1.15;letter-spacing:-.025em}
+h3{font-size:18px;line-height:1.25;letter-spacing:-.01em}
+p{margin:0;max-width:65ch;text-wrap:pretty}ul,ol,dl,dd{margin:0;padding:0;list-style:none}a{color:var(--act);text-underline-offset:3px}
 button,input,select{font:inherit;color:inherit;border-radius:var(--r)}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.in{max-width:1200px;margin:auto}.band{padding:clamp(72px,9vw,120px) max(5vw,18px);border-top:1px solid var(--line)}
+.in{max-width:1160px;margin:auto}.band{padding:clamp(48px,5vw,72px) max(5vw,18px);border-top:1px solid var(--line)}
+section[id],#provinsi{scroll-margin-top:60px}#provinsi{scroll-margin-top:96px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
-.lb,dt,.jh{font-size:13px;line-height:1.4;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-.sp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px var(--gap);align-items:start}
+.lb,.co dt,.jh{font-size:12px;line-height:1.4;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.sp{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:28px var(--gap);align-items:start}
+.hd{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px var(--gap);align-items:end;margin-bottom:28px}.hd p,.sp>div>p,.src{color:var(--soft)}
+.src{font-size:14px;margin-top:20px;max-width:90ch}
 
-/* kepala halaman */
-.hero{padding:0 max(5vw,18px);overflow:hidden}
-nav{display:flex;align-items:center;gap:4px 28px;padding-block:18px}
-nav b{font-size:18px;letter-spacing:-.01em;margin-right:auto}nav a{white-space:nowrap;color:var(--ink);text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
-.hero h1{margin-block:clamp(36px,4.6vw,60px) clamp(28px,3.2vw,44px)}
-.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(32px,6vw,88px);align-items:start;padding-bottom:clamp(36px,4vw,56px)}
-.top p{font-size:18px;max-width:44ch;text-wrap:balance}#portal{border-top:0}
-#hf{display:flex;gap:8px;margin-top:28px}#hf input{flex:1}
-input,select{min-height:48px;border:1px solid var(--ctl);background:var(--sf);padding:0 14px;text-overflow:ellipsis}
+/* menu dan kepala halaman */
+.head{position:sticky;top:0;z-index:6;padding:0 max(5vw,18px);background:var(--bg);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:0 clamp(15px,1.75vw,24px);min-height:58px}
+nav b{font-size:17px;letter-spacing:-.01em;margin-right:auto;white-space:nowrap}nav a{flex:none;white-space:nowrap;color:var(--ink);text-decoration:none;padding:10px 0;font-size:15px}nav a:hover,nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+#md{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid var(--ctl);background:none;font-weight:500;font-size:14px;white-space:nowrap}#md:hover{border-color:var(--ink)}#md svg{width:15px;height:15px;fill:currentColor}
+.hero{padding:clamp(28px,3.6vw,52px) max(5vw,18px) 0;overflow:hidden;background:var(--tint)}
+.top{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:32px clamp(32px,6vw,88px);align-items:center;padding-bottom:clamp(28px,3vw,40px)}
+.hero h1{max-width:24ch}.hero h1+p{font-size:17px;margin-top:16px;max-width:46ch}#portal{border-top:0}
+#hf{display:flex;gap:8px;margin-top:22px;max-width:500px}#hf input{flex:1}
+.ql{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:14px}.ql a{color:var(--ink);font-weight:500;padding:4px 0}
+input,select{min-height:44px;border:1px solid var(--ctl);background:var(--sf);padding:0 13px;text-overflow:ellipsis}
 input::placeholder{color:var(--soft);opacity:1}select option{background:var(--sf);color:var(--ink)}
-.pri,#hf button,.none button{min-height:48px;padding:0 22px;border:1px solid var(--act);background:var(--act);color:var(--on);font-weight:600}
-#crew{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
-#crew button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:12px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;text-align:left;font-size:18px;font-weight:500;letter-spacing:-.01em}
-#crew button::before{content:"";width:18px;height:18px;flex:none;border-radius:4px;background:var(--a)}#crew i{margin-left:auto;font-style:normal;font-size:16px;color:var(--soft);font-variant-numeric:tabular-nums}
+.pri,#hf button,.none button{min-height:44px;padding:0 20px;border:1px solid var(--act);border-radius:var(--r);background:var(--act);color:var(--on);font-weight:600}
+#crew{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;margin-top:6px}
+#crew button{display:flex;align-items:center;gap:11px;width:100%;min-height:50px;padding:8px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;text-align:left;font-weight:500;line-height:1.25}
+#crew button::before{content:"";width:22px;height:22px;flex:none;border-radius:5px;background:var(--c)}#crew i{margin-left:auto;font-style:normal;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
 #crew button:hover span,#crew [aria-pressed=true] span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}#crew [aria-pressed=true]{font-weight:700}
 
-.mk{display:block;width:56px;height:56px;flex:none;border-radius:8px;background:var(--a);color:var(--b);overflow:hidden}
+.mk{display:block;width:48px;height:48px;flex:none;border-radius:8px;background:var(--a);color:var(--b);overflow:hidden}
 .mk svg,.mk img{display:block;width:100%;height:100%}.mk img{object-fit:cover}.lg{background:#fff;border:1px solid var(--line)}.mk text{font-weight:800;letter-spacing:-.02em;fill:currentColor;text-anchor:middle}.mk path,.mk circle{fill:currentColor;opacity:.15}
-.wall{display:grid;grid-template-columns:repeat(auto-fill,64px);grid-auto-rows:64px;gap:8px;justify-content:center;height:208px;overflow:hidden;margin-inline:calc(-1*max(5vw,18px) - 36px)}.wall .mk{width:100%;height:100%}
-#md{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--ctl);background:none;font-weight:500;font-size:15px}#md:hover{border-color:var(--ink)}#md svg{width:16px;height:16px;fill:currentColor}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,56px);grid-auto-rows:56px;gap:8px;justify-content:center;height:92px;overflow:hidden;margin-inline:calc(-1*max(5vw,18px) - 32px)}.wall .mk{width:100%;height:100%}
 
 /* daftar perusahaan */
-.bar{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;margin-top:40px}
+.bar{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;margin-top:22px}
 .bar input,.bar select,.bar button{width:100%}
-.bar button,.st button{min-height:48px;padding:0 16px;border:1px solid var(--ctl);background:var(--sf);font-weight:500;white-space:nowrap}
+.bar button,.st button{min-height:44px;padding:0 15px;border:1px solid var(--ctl);background:var(--sf);font-weight:500;white-space:nowrap}
 .st{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.st button{flex:none;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 13px;border-color:var(--line);font-size:15px}
+.st button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border-color:var(--line);font-size:14px}
 .st button:hover,.bar button:hover{border-color:var(--ink)}.st span{color:var(--soft);font-variant-numeric:tabular-nums}
 .bar button[aria-pressed=true],.st [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.st [aria-pressed=true] span{color:inherit}
 .dot{display:inline-block;width:10px;height:10px;flex:none;border-radius:50%;border:2px solid var(--ink)}
 .k0{background:var(--ink)}.k1{background:var(--soft);border-color:var(--soft)}.k2{background:none}.k3{background:none;border-color:var(--soft)}.k4{background:none;border:1px dashed var(--soft)}
 .st [aria-pressed=true] .dot{border-color:var(--bg)}.st [aria-pressed=true] .k0,.st [aria-pressed=true] .k1{background:var(--bg)}
-.meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin-top:36px;padding-bottom:10px;border-bottom:1px solid var(--ink)}
-#info{font-weight:600;margin-right:auto}.meta label{color:var(--soft)}.meta select{min-height:44px;border:0;background:none;font-weight:600;padding:0 2px}
-#rs{min-height:44px;border:0;background:none;color:var(--act);font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:0}
-.co{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) 236px;gap:20px clamp(24px,3.6vw,52px);padding:34px 0 36px;border-bottom:1px solid var(--line);align-items:start}
-.nm{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px}.nm .lb{margin:0 0 8px}.nm h3+p{color:var(--soft);margin-top:12px;max-width:44ch}
-.co dl{display:grid;gap:9px}.co dl div{display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px}.co dt{padding-top:2px}.co dd{line-height:1.45}.co .m{color:var(--soft)}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin-top:22px;padding-bottom:6px;border-bottom:1px solid var(--ink)}
+#info{font-weight:600;margin-right:auto}.meta label{color:var(--soft)}.meta select{min-height:40px;border:0;background:none;font-weight:600;padding:0 2px}
+#rs{min-height:40px;border:0;background:none;color:var(--act);font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:0}
+.co{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) 212px;gap:16px clamp(24px,3vw,44px);padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
+.nm{display:grid;grid-template-columns:48px minmax(0,1fr);gap:15px}.nm .lb{margin:0 0 4px}.nm h3+p{color:var(--soft);margin-top:7px;max-width:48ch}
+.co dl{display:grid;gap:6px}.co dl div{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px}.co dt{padding-top:3px}.co dd{line-height:1.45}.co .m{color:var(--soft)}
 .ev .dot{margin-right:8px}.ev strong{font-weight:600}
 .go{display:flex;gap:8px}
-.go a{flex:1;min-height:52px;display:grid;align-content:center;padding:7px 14px;border:1px solid var(--act);border-radius:var(--r);background:var(--act);color:var(--on);font-weight:600;line-height:1.25;text-decoration:none}
-.go small{font-weight:400;font-size:13px;overflow-wrap:anywhere}.go a:hover,.pri:hover,#hf button:hover,.none button:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.go a{flex:1;min-height:46px;display:grid;align-content:center;padding:6px 13px;border:1px solid var(--act);border-radius:var(--r);background:var(--act);color:var(--on);font-weight:600;line-height:1.25;text-decoration:none}
+.go small{font-weight:400;font-size:12.5px;overflow-wrap:anywhere}.go a:hover,.pri:hover,#hf button:hover,.none button:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .go .alt{background:none;border-color:var(--ctl);color:var(--ink)}
-.go button{width:52px;min-height:52px;flex:none;border:1px solid var(--line);background:none;display:grid;place-items:center;padding:0}.go button:hover{border-color:var(--ink)}
-.go svg{width:17px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8}.go [aria-pressed=true]{border-color:var(--ink)}.go [aria-pressed=true] svg{fill:currentColor}
-.none{padding:40px 0}.none p{margin-top:10px;color:var(--soft)}.none button{margin-top:20px}
-.more{margin-top:36px}#more,#lm{min-height:50px;padding:0 22px;border:1px solid var(--ink);background:none;font-weight:600}#more:hover,#lm:hover{background:var(--ink);color:var(--bg)}
+.go button{width:46px;min-height:46px;flex:none;border:1px solid var(--line);background:none;display:grid;place-items:center;padding:0}.go button:hover{border-color:var(--ink)}
+.go svg{width:16px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}.go [aria-pressed=true]{border-color:var(--ink)}.go [aria-pressed=true] svg{fill:currentColor}
+.none{padding:32px 0}.none p{margin-top:8px;color:var(--soft)}.none button{margin-top:16px}
+.more{margin-top:24px}#more,#lm{min-height:44px;padding:0 20px;border:1px solid var(--ink);background:none;font-weight:600}#more:hover,#lm:hover{background:var(--ink);color:var(--bg)}
 
 /* contoh lowongan */
-#lowongan{background:var(--tint)}.jb{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:center}.jb .mk{width:40px;height:40px;border-radius:6px}
-.sp>div>p{color:var(--soft);margin-top:18px;max-width:40ch}
+.jb{display:grid;grid-template-columns:36px minmax(0,1fr);gap:13px;align-items:center}.jb .mk{width:36px;height:36px;border-radius:6px}
+.sp>div>p{margin-top:12px;max-width:36ch}
 .jh,#jobs li:not(.none){display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.6fr) minmax(0,1fr) 44px;gap:4px 24px}
-.jh{padding-bottom:10px;border-bottom:1px solid var(--ink)}#jobs li{align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
-#jobs b{display:block;font-weight:600;font-size:18px;line-height:1.3;letter-spacing:-.01em}#jobs span{display:block;color:var(--soft);font-size:15px}.t{font-size:15px;color:var(--soft)}#jobs .mk{color:var(--b)}
+.jh{padding-bottom:8px;border-bottom:1px solid var(--ink)}#jobs li{align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+#jobs b{display:block;font-weight:600;line-height:1.3}#jobs span{display:block;color:var(--soft);font-size:14px}.t{font-size:14px;color:var(--soft)}#jobs .mk{color:var(--b)}
 #jobs a{font-weight:600;padding-block:10px;margin-block:-10px;text-align:right}
 
 /* arti status */
-.split{display:flex;gap:2px;height:14px;margin-bottom:10px}.split i{border-radius:0;height:auto;width:auto;border-width:1px}
+.split{display:flex;gap:2px;height:12px;margin:16px 0 6px}.split i{border-radius:0;height:auto;width:auto;border-width:1px}
 .split .k2{background:var(--ctl)}.split .k3{background:var(--line)}.split .k4{border:1px dashed var(--soft)}
-.key li{display:grid;grid-template-columns:62px minmax(0,1fr) minmax(0,1.9fr);gap:4px 20px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
-.key b{font-size:32px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.key strong{font-weight:600}.key .dot{margin-right:10px}.key span{color:var(--soft)}
-.nt{margin-top:32px;columns:2;column-gap:40px;color:var(--soft);font-size:15px}.nt li{break-inside:avoid;padding-bottom:14px}
+.key li{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,2.4fr);gap:4px 20px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
+.key b{font-size:19px;line-height:1;font-variant-numeric:tabular-nums}.key strong{font-weight:600}.key .dot{margin-right:10px}.key span{color:var(--soft)}
+.nt{margin-top:20px;columns:2;column-gap:40px;color:var(--soft);font-size:14px}.nt li{break-inside:avoid;padding-bottom:10px}
+
+/* hak TAD dan tanya jawab */
+summary{cursor:pointer;list-style:none;position:relative}summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:4px;top:50%;width:8px;height:8px;margin-top:-6px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}details[open]>summary::after{transform:rotate(-135deg);margin-top:-1px}
+.fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:28px;border-block:1px solid var(--ink)}.fx li{padding:14px 22px 16px 0;color:var(--soft)}.fx li+li{padding-left:22px;border-left:1px solid var(--line)}.fx b{display:block;color:var(--ink);font-weight:600}
+.grp{border-bottom:1px solid var(--line)}.grp>summary{display:flex;align-items:center;gap:13px;padding:15px 34px 15px 0;font-size:18px;font-weight:700;letter-spacing:-.01em}.grp>summary i{width:22px;height:22px;flex:none;border-radius:5px;background:var(--c)}.grp>summary span{margin-left:auto;font-size:14px;font-weight:400;letter-spacing:0;color:var(--soft);white-space:nowrap}.grp>summary:hover,.qa>summary:hover{text-decoration:underline;text-underline-offset:4px}
+.grp li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6.4fr) minmax(0,2fr);gap:4px 28px;padding:13px 0 13px 35px;border-top:1px solid var(--line);align-items:baseline}.grp h3{font-size:16px;font-weight:600}.grp small{font-size:13.5px;color:var(--soft)}
+.qa{border-bottom:1px solid var(--line)}.qa>summary{padding:12px 34px 12px 0;font-weight:600;line-height:1.4}.qa>p,.qa>div{padding:0 34px 16px 0}.qa>p{color:var(--soft)}
+.st2{border:0;margin-top:28px;border-top:1px solid var(--line)}
+#tq{width:100%;max-width:500px}.qs{columns:2;column-gap:clamp(32px,5vw,64px);margin-top:26px}.qg{break-inside:avoid;margin-bottom:30px}.qg h3{padding-bottom:10px;border-bottom:1px solid var(--ink)}#tn{margin-top:20px}
+
+/* penghitung dan upah minimum */
+#upah{background:var(--mint)}
+.ht{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--ctl);border-radius:8px;background:var(--sf);margin-bottom:clamp(44px,5vw,64px);overflow:hidden}
+#kf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:24px;align-content:start}#kf label{display:grid;gap:5px;font-size:14px;font-weight:500}#kf input,#kf select{width:100%;font-weight:400}
+fieldset{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;margin:0;padding:12px 0 0;border:0;border-top:1px solid var(--line)}legend{float:left;width:100%;grid-column:1/-1;padding:0;font-weight:600}
+#hs{padding:12px 24px;border-left:1px solid var(--line)}#hs div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:16px;padding:12px 0}#hs div+div{border-top:1px solid var(--line)}#hs dt{font-weight:500;padding-top:2px}#hs b{display:block;font-size:19px;line-height:1.3;letter-spacing:-.01em}#hs span{display:block;font-size:14px;line-height:1.45;color:var(--soft)}#hs .w b{color:var(--act)}
+#ump{columns:2;column-gap:clamp(32px,5vw,64px)}#ump li{break-inside:avoid;display:grid;grid-template-columns:154px minmax(0,1fr) 92px;gap:14px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14.5px}#ump i{height:10px}#ump u{display:block;height:100%;background:#2B8C7E}#ump b{text-align:right;font-weight:500}#ump .on,#ump .on b{font-weight:700}#ump .on u{background:var(--act)}
 
 /* tips aman dan kaki halaman */
-.safe li{padding:20px 0;border-bottom:1px solid var(--line);font-size:18px;max-width:none}.safe ul{border-top:1px solid var(--ink)}.safe li p{max-width:60ch}
-footer.band{padding-block:48px}footer .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:12px var(--gap)}footer p{color:var(--soft)}
-#up{position:fixed;right:max(16px,2vw);bottom:16px;z-index:5;min-height:44px;padding:0 16px;border:1px solid var(--bg);background:var(--ink);color:var(--bg);font-weight:600}
+#aman{background:var(--tint)}.tp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(28px,3.4vw,48px)}.tp h3{padding-bottom:10px;border-bottom:1px solid var(--ink)}.tp li{padding:10px 0;border-bottom:1px solid var(--line)}.tp ol{counter-reset:n}.tp ol li{counter-increment:n;display:grid;grid-template-columns:22px 1fr}.tp ol li::before{content:counter(n);font-weight:700}
+.lk{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:20px}.lk .pri{display:inline-flex;align-items:center;text-decoration:none}
+footer.band{padding-block:32px}footer .in{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:8px var(--gap)}footer p{color:var(--soft);font-size:14px;max-width:80ch}
+#up{position:fixed;right:max(16px,2vw);bottom:16px;z-index:5;min-height:42px;padding:0 15px;border:1px solid var(--bg);background:var(--ink);color:var(--bg);font-weight:600}
 
-@media(min-width:601px){h1{font-size:clamp(50px,8.4vw,104px)}}
-@media(max-width:820px){nav{flex-wrap:wrap;justify-content:space-between;gap:0 8px;padding-block:14px 0}nav b{flex:1 0 40%}nav #md{order:1}nav a{order:3}nav::after{content:"";order:2;width:100%}nav a{font-size:15px}}
-@media(max-width:1020px){#crew{grid-template-columns:minmax(0,1fr)}#crew button{min-height:46px;padding:8px 0}.top{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}.co{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.go{grid-column:2;max-width:320px;margin-left:92px}.sp{grid-template-columns:minmax(0,1fr)}.sp>div>p{max-width:62ch}.bar{grid-template-columns:repeat(2,minmax(0,1fr))}.bar .s{grid-column:1/-1}.bar #sv{grid-column:1/-1}}
-@media(max-width:700px){.wall{grid-template-columns:repeat(auto-fill,56px);grid-auto-rows:56px;height:120px}.nm{grid-template-columns:48px minmax(0,1fr);gap:14px}.nm .mk{width:48px;height:48px}.top,.co,footer .in{grid-template-columns:minmax(0,1fr)}.go{grid-column:1;max-width:none;margin:4px 0 0}.co{padding:30px 0}
+@media(min-width:1141px){body{font-size:15px}#up{display:none}}
+@media(max-width:1140px){nav{flex-wrap:wrap;justify-content:space-between;gap:0 14px;padding:8px 0 4px}nav b{flex:1 0 40%}nav #md{order:1}nav a{order:3;padding:8px 0}nav::after{content:"";order:2;width:100%}section[id],#provinsi{scroll-margin-top:104px}
+#crew{grid-template-columns:minmax(0,1fr)}#crew button{min-height:44px}.co{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.go{grid-column:2;max-width:300px;margin-left:82px}.sp,.hd{grid-template-columns:minmax(0,1fr)}.sp>div>p{max-width:62ch}.bar{grid-template-columns:repeat(2,minmax(0,1fr))}.bar .s{grid-column:1/-1}.bar #sv{grid-column:1/-1}
+.tp,.ht{grid-template-columns:minmax(0,1fr)}#hs{border-left:0;border-top:1px solid var(--line)}.grp li{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.grp small{grid-column:2}}
+@media(max-width:700px){.head{position:static}section[id],#provinsi{scroll-margin-top:0}nav{display:grid;grid-template-columns:repeat(3,max-content);justify-content:space-between;gap:0 6px;padding-top:12px}nav b{grid-column:1/3;align-self:center}nav #md{justify-self:end}nav::after{display:none}nav a{font-size:15px;padding:9px 0}
+.top,.co,footer .in,.fx{grid-template-columns:minmax(0,1fr)}.go{grid-column:1;max-width:none;margin:2px 0 0}.co{padding:24px 0}
+.fx li+li{padding-left:0;border-left:0;border-top:1px solid var(--line)}.fx li{padding-right:0}
 .meta label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .st{flex-wrap:nowrap;overflow-x:auto;margin-inline:-18px;padding:2px 18px 6px;scrollbar-width:none}.bar select{padding:0 8px}
 .jh{display:none}#jobs{border-top:1px solid var(--ink)}#jobs li:not(.none){grid-template-columns:minmax(0,1fr) auto}#jobs li>div:first-child{grid-column:1/-1}.t{text-align:right}#jobs a{grid-column:1/-1;text-align:left;margin:0;padding:8px 0 0}
-.key li{grid-template-columns:48px minmax(0,1fr)}.key span{grid-column:2}.nt{columns:1}}
+.key li{grid-template-columns:36px minmax(0,1fr)}.key span{grid-column:2}.nt,.qs,#ump{columns:1}
+.grp li{grid-template-columns:minmax(0,1fr);padding-left:0}.grp small{grid-column:1}.grp>summary{font-size:17px}#kf,#hs{padding:18px}#hs div{grid-template-columns:minmax(0,1fr);gap:2px}#ump li{grid-template-columns:138px minmax(0,1fr) 92px;gap:10px}}
+@media(max-width:379px){nav a{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:379px){nav a{font-size:14px}}
+
 /* halaman artikel Blogspot */
-#artikel{padding:clamp(40px,6vw,80px) max(5vw,18px) clamp(72px,9vw,120px)}#artikel .section{max-width:760px;margin:auto}
-nav b a{color:inherit}
-#artikel .post-title,#artikel .post-title a{color:var(--ink);text-decoration:none;font-weight:700;line-height:1.12;letter-spacing:-.02em}#artikel .post-title{font-size:clamp(28px,3.4vw,40px);margin:0 0 12px}
+#artikel{padding:clamp(32px,4vw,56px) max(5vw,18px) clamp(48px,6vw,80px)}#artikel .section{max-width:720px;margin:auto}
+nav b a,nav b a:hover{color:inherit;font-size:inherit;padding:0;text-decoration:none}
+#artikel .post-title,#artikel .post-title a{color:var(--ink);text-decoration:none;font-weight:700;line-height:1.18;letter-spacing:-.02em}#artikel .post-title{font-size:clamp(25px,2.4vw,32px);margin:0 0 10px}
 #artikel .post-title a:hover{text-decoration:underline}
-#artikel .post-outer,#artikel .post{padding:0 0 32px}#artikel .post-outer+.post-outer,#artikel article+article{border-top:1px solid var(--line);padding-top:32px}
-#artikel .post-body{font-size:18px;line-height:1.65;overflow-wrap:anywhere}#artikel .post-body>*+*{margin-top:1em}#artikel .post-body ul{list-style:disc;padding-left:1.3em}#artikel .post-body ol{padding-left:1.3em}
+#artikel .post-outer,#artikel .post{padding:0 0 28px}#artikel .post-outer+.post-outer,#artikel article+article{border-top:1px solid var(--line);padding-top:28px}
+#artikel .post-body{font-size:16.5px;line-height:1.65;overflow-wrap:anywhere}#artikel .post-body>*+*{margin-top:1em}#artikel .post-body ul{list-style:disc;padding-left:1.3em}#artikel .post-body ol{list-style:decimal;padding-left:1.3em}
 #artikel img{max-width:100%;height:auto}#artikel iframe{max-width:100%}#artikel .post-body table{display:block;overflow-x:auto}
-#artikel .byline,#artikel .post-footer,#artikel .post-header,#artikel .blog-pager,#artikel .comments{font-size:15px;color:var(--soft)}#artikel .comments,#artikel .blog-pager{margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
-#artikel svg{width:24px;height:24px;fill:currentColor}#artikel .comment-thread ol{padding:0;list-style:none}
-body#layout .hero,body#layout main,body#layout footer{display:none}body#layout #artikel{display:block}
+#artikel .byline,#artikel .post-footer,#artikel .post-header,#artikel .blog-pager,#artikel .comments{font-size:14px;color:var(--soft)}#artikel .comments,#artikel .blog-pager{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+#artikel svg{width:22px;height:22px;fill:currentColor}#artikel .comment-thread ol{padding:0;list-style:none}
+body#layout #lad,body#layout #ladf{display:none}body#layout #artikel{display:block!important}
 ]]></b:skin>
 <b:if cond='data:view.isHomepage'><style>#artikel{display:none}</style></b:if>
 <script>
@@ -128,15 +159,27 @@ body#layout .hero,body#layout main,body#layout footer{display:none}body#layout #
 try{if(localStorage.getItem('lad-mode')==='dark')document.documentElement.dataset.mode='dark'}catch(e){}
 //]]>
 </script>
+<script src='https://cdn.jsdelivr.net/gh/kelpln/loker-alih-daya@main/hasil/blogspot.js'></script>
+<script>
+//<![CDATA[
+var BARU=window.LAD&&LAD.v>1798811079?LAD:null;
+if(BARU){var s=document.getElementById('page-skin-1');if(s){if(s.sheet)s.sheet.disabled=true;s.disabled=true}
+var c=document.createElement('style');c.textContent=BARU.css;document.head.appendChild(c)}
+function LADisi(i,h){if(BARU)document.getElementById(i).innerHTML=BARU[h]}
+function LADjalan(h,f){if(!BARU)return f();var s=document.createElement('script');s.textContent=BARU[h];document.body.appendChild(s)}
+//]]>
+</script>
 </head>
 <body>
 <b:if cond='data:view.isHomepage'>
-<header class="hero"><div class="in">
-<nav aria-label="Utama"><b>Loker Alih Daya</b><a href="#portal">Perusahaan</a><a href="#lowongan">Lowongan</a><a href="#cara">Arti status</a><a href="#aman">Tips aman</a><a hidden="hidden" href="/search" id="art">Artikel</a><button id="md" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm0 1.6v10.8A5.4 5.4 0 0 1 8 2.6Z"/></svg><span>Mode gelap</span></button></nav>
-<h1>Lowongan outsourcing dari 83 perusahaan</h1>
-<div class="top"><div><p>Cari posisi atau kota, lalu buka halaman lowongan perusahaannya. Lamaran dikirim di sana, bukan di sini.</p>
-<form id="hf" role="search"><label class="sr" for="hq">Cari lowongan atau perusahaan</label><input id="hq" type="search" placeholder="Contoh: driver Medan" autocomplete="off"/><button>Cari</button></form></div>
-<div id="crew" role="group" aria-label="Saring menurut bidang kerja">
+<div id='lad'>
+<div class="head"><nav class="in" aria-label="Utama"><b>Portal TAD Indonesia</b><a href="#portal">Perusahaan</a><a href="#lowongan">Lowongan</a><a href="#hak">Hak TAD</a><a href="#upah">Upah &amp; lembur</a><a href="#tanya">Tanya jawab</a><a href="#aman">Tips &amp; lapor</a><a hidden="hidden" href="/search" id="art">Artikel</a><button id="md" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm0 1.6v10.8A5.4 5.4 0 0 1 8 2.6Z"/></svg><span>Mode gelap</span></button></nav></div>
+<header class="hero"><div class="in top">
+<div><h1>Portal tenaga alih daya seluruh Indonesia</h1>
+<p>Cari lowongan di 83 perusahaan outsourcing, lalu cek hak dan upah Anda menurut aturan terbaru.</p>
+<form id="hf" role="search"><label class="sr" for="hq">Cari lowongan atau perusahaan</label><input id="hq" type="search" placeholder="Contoh: driver Medan" autocomplete="off"/><button>Cari</button></form>
+<p class="ql"><a href="#hak">Cek hak TAD</a><a href="#upah">Hitung lembur dan THR</a><a href="#provinsi">Upah minimum 2027</a></p></div>
+<div><p class="lb">Pilih bidang kerja</p><div id="crew" role="group" aria-label="Saring menurut bidang kerja">
 <button class="sales" data-f="sales" aria-pressed="false"><span>Sales &amp; promotor</span><i></i></button>
 <button class="cs" data-f="cs" aria-pressed="false"><span>Contact center</span><i></i></button>
 <button class="kredit" data-f="kredit" aria-pressed="false"><span>Kredit &amp; penagihan</span><i></i></button>
@@ -155,17 +198,7 @@ try{if(localStorage.getItem('lad-mode')==='dark')document.documentElement.datase
 <div class="st" id="st" role="group" aria-label="Status lowongan"></div>
 <div class="meta"><p id="info" aria-live="polite"></p><button id="rs" hidden="hidden">Hapus saringan</button><div><label for="so">Urutkan</label> <select id="so"><option value="">Lowongan terbaru</option><option value="az">Nama A sampai Z</option></select></div></div>
 <ul id="list"></ul><div class="more"><button id="lm">Tampilkan lagi</button></div>
-</div></section>
-
-<section class="band" id="lowongan"><div class="in sp">
-<div><h2>Contoh lowongan</h2><p>Disalin dari portal tiap perusahaan pada 1 Januari 2027. Sebagian mungkin sudah ditutup, jadi cek lagi sebelum melamar.</p></div>
-<div><div class="jh" aria-hidden="true"><span>Posisi</span><span>Penempatan</span><span>Tanggal</span><span></span></div>
-<ul id="jobs"></ul><div class="more"><button id="more">Tampilkan semua</button></div></div>
-</div></section>
-
-<section class="band" id="cara"><div class="in sp">
-<div><h2>Arti status</h2><p>Setiap perusahaan diberi satu dari lima status berikut. Data per 1 Januari 2027.</p></div>
-<div><div class="split" aria-hidden="true"><i class="k0" style="flex:17"></i><i class="k1" style="flex:27"></i><i class="k2" style="flex:6"></i><i class="k3" style="flex:13"></i><i class="k4" style="flex:20"></i></div>
+<details class="qa st2" id="cara"><summary>Arti status dan asal data</summary><div><p>Setiap perusahaan diberi satu dari lima status. Data per 1 Januari 2027.</p><div><div class="split" aria-hidden="true"><i class="k0" style="flex:17"></i><i class="k1" style="flex:27"></i><i class="k2" style="flex:6"></i><i class="k3" style="flex:13"></i><i class="k4" style="flex:20"></i></div>
 <ul class="key">
 <li><b>17</b><strong><i class="dot k0"></i>Masih baru</strong><span>Bertanggal Desember 2026, berlabel baru, atau batas lamarannya masih berjalan.</span></li>
 <li><b>27</b><strong><i class="dot k1"></i>Masih tayang</strong><span>Tanggalnya tidak jelas atau sudah lebih lama. Cek dulu sebelum melamar.</span></li>
@@ -176,30 +209,105 @@ try{if(localStorage.getItem('lad-mode')==='dark')document.documentElement.datase
 <ul class="nt"><li>Perusahaan dengan lowongan terbaru tampil di urutan atas.</li>
 <li>Nama klien diambil dari portal, situs perusahaan, atau daftar kontrak. Klien bisa berubah setelah kontrak selesai.</li>
 <li>Jumlah lowongan di situs loker diambil dari hasil mesin pencari dan bisa sudah berubah.</li>
-<li>Enam portal belum diperiksa langsung: IDstar, Talentvis, HPI, PTC, KAI Services, dan DPI. Datanya dari mesin pencari atau situs info loker.</li></ul></div>
+<li>Enam portal belum diperiksa langsung: IDstar, Talentvis, HPI, PTC, KAI Services, dan DPI. Datanya dari mesin pencari atau situs info loker.</li></ul></div></div></details>
 </div></section>
 
-<section class="band safe" id="aman"><div class="in sp">
-<h2>Melamar kerja tidak dipungut biaya</h2>
-<ul><li><p>Tolak permintaan uang untuk seragam, pelatihan, atau administrasi. Persada, MyRobin, Exa Mitra Solusi, Prima Career, SIMGROUP, dan Mitrais menyatakan rekrutmennya gratis.</p></li>
-<li><p>Cocokkan alamat situs yang terbuka dengan alamat di tombolnya sebelum mengisi data.</p></li>
-<li><p>Jangan kirim foto KTP, kode OTP, atau nomor rekening lewat chat sebelum proses seleksinya jelas.</p></li></ul>
+<section class="band" id="lowongan"><div class="in sp">
+<div><h2>Contoh lowongan terbaru</h2><p>Disalin dari portal tiap perusahaan pada 1 Januari 2027. Sebagian mungkin sudah ditutup, jadi cek lagi sebelum melamar.</p></div>
+<div><div class="jh" aria-hidden="true"><span>Posisi</span><span>Penempatan</span><span>Tanggal</span><span></span></div>
+<ul id="jobs"></ul><div class="more"><button id="more">Tampilkan semua</button></div></div>
+</div></section>
+
+
+
+<section class="band" id="hak"><div class="in">
+<div class="hd"><h2>34 hak tenaga alih daya</h2><p>Aturannya berubah. Sejak 28 Oktober 2026 berlaku UU 27/2026 tentang Pelindungan Ketenagakerjaan, yang menggantikan UU 13/2003 dan bagian ketenagakerjaan di UU Cipta Kerja. Nomor pasal tanpa keterangan merujuk ke undang-undang ini.</p></div>
+<ul class="fx"><li><b>28 Oktober 2027</b>Batas akhir perusahaan pengguna TAD menyesuaikan diri (Pasal 306).</li><li><b>Kontrak lama tetap berlaku</b>Perjanjian alih daya sebelum 28 Oktober 2026 jalan terus sampai berakhir (Pasal 306).</li><li><b>Aturan turunan menyusul</b>Peraturan lama dipakai selama tidak bertentangan dengan undang-undang baru (Pasal 310).</li></ul>
+<details class="grp admin" open="open"><summary><i></i>Kontrak dan status kerja<span>8 hak</span></summary><ul><li><h3>Kontrak kerja tertulis</h3><p>Hubungan kerja Anda dengan perusahaan alih daya wajib dibuat tertulis, baik kontrak (PKWT) maupun tetap (PKWTT). Kontrak PKWT memakai bahasa Indonesia. Kalau PKWT tidak dibuat tertulis, statusnya menjadi pekerja tetap.</p><small>Pasal 83, 85, 99</small></li><li><h3>Kontrak paling lama 4 tahun</h3><p>Kontrak awal paling lama 2 tahun. Perpanjangan paling banyak 2 kali, masing-masing paling lama 1 tahun, dan harus diberitahukan tertulis paling lambat 7 hari sebelum kontrak berakhir.</p><small>Pasal 82</small></li><li><h3>Tidak ada masa percobaan</h3><p>Pekerja kontrak tidak boleh dikenai masa percobaan. Kalau tetap ditulis, syarat itu batal dan masa kerjanya tetap dihitung.</p><small>Pasal 86</small></li><li><h3>Hak ikut saat vendor berganti</h3><p>Selama pekerjaannya masih ada, kontrak harus menjamin hak Anda beralih ke perusahaan alih daya yang baru. Masa kerja di vendor lama ikut dijumlahkan untuk batas kontrak.</p><small>Pasal 99 ayat 3 dan 4</small></li><li><h3>Jenis pekerjaan dibatasi</h3><p>Alih daya hanya untuk jasa penunjang: kebersihan, penyediaan makanan, pengamanan, dan angkutan pekerja. Kalau Anda dipakai langsung untuk proses produksi, hubungan kerja beralih ke perusahaan pemberi pekerjaan. Tambang, migas, dan BUMN punya aturan tambahan.</p><small>Pasal 95 sampai 98</small></li><li><h3>Ijazah tidak boleh ditahan</h3><p>Perusahaan dilarang mensyaratkan atau menahan ijazah dan dokumen pribadi sebagai jaminan. Pengecualiannya hanya ijazah atau sertifikat dari pelatihan yang dibiayai perusahaan dengan perjanjian tertulis.</p><small>Pasal 78</small></li><li><h3>Hak di kontrak tidak boleh dikurangi</h3><p>Perusahaan alih daya dilarang memotong atau mengurangi hak normatif yang sudah tertulis di perjanjian kerja.</p><small>Pasal 99 ayat 7</small></li><li><h3>Perlakuan tanpa diskriminasi</h3><p>Setiap pekerja berhak atas perlakuan yang sama dari pemberi kerja. Pelanggarnya bisa dikenai denda sampai pencabutan izin usaha.</p><small>Pasal 7</small></li></ul></details>
+<details class="grp kredit"><summary><i></i>Gaji, THR, dan upah saat tidak masuk<span>7 hak</span></summary><ul><li><h3>Gaji tidak di bawah upah minimum</h3><p>Yang dibandingkan dengan upah minimum adalah gaji tanpa tunjangan, atau gaji pokok ditambah tunjangan tetap. Uang makan dan transpor yang dihitung per kehadiran tidak ikut dihitung. Di daerah yang punya UMK, pakai UMK karena nilainya di atas UMP. Usaha mikro dan kecil dikecualikan.</p><small>Pasal 137, 140, 144</small></li><li><h3>Gaji pokok paling sedikit 75%</h3><p>Kalau gaji terdiri dari gaji pokok dan tunjangan tetap, gaji pokoknya paling sedikit 75% dari jumlah keduanya.</p><small>Pasal 150</small></li><li><h3>Ada struktur dan skala upah</h3><p>Perusahaan alih daya wajib menyusun skala upah menurut jabatan, masa kerja, pendidikan, dan kompetensi. Upah minimum berlaku untuk masa kerja di bawah 1 tahun, jadi sesudahnya gaji mengikuti skala ini.</p><small>Pasal 99 ayat 6, 140, 146</small></li><li><h3>THR keagamaan</h3><p>Berhak sejak masa kerja 1 bulan. Masa kerja 12 bulan atau lebih mendapat 1 bulan upah, di bawah itu dihitung masa kerja dibagi 12. Dibayar penuh paling lambat 7 hari sebelum hari raya.</p><small>Permenaker 6/2016</small></li><li><h3>Gaji tetap dibayar saat sakit</h3><p>4 bulan pertama 100%, 4 bulan kedua 75%, 4 bulan ketiga 50%, dan bulan berikutnya 25% sebelum ada PHK.</p><small>Pasal 149 ayat 3</small></li><li><h3>Izin keluarga tetap dibayar</h3><p>Menikah 3 hari. Menikahkan, mengkhitankan, atau membaptis anak 2 hari. Pasangan, orang tua, mertua, anak, atau menantu meninggal 2 hari. Anggota serumah lain meninggal 1 hari.</p><small>Pasal 149 ayat 4</small></li><li><h3>Denda kalau gaji terlambat</h3><p>Pengusaha yang sengaja atau lalai sehingga gaji terlambat dikenai denda berupa persentase dari upah.</p><small>Pasal 135 ayat 6</small></li></ul></details>
+<details class="grp cs"><summary><i></i>Jam kerja, lembur, dan cuti<span>9 hak</span></summary><ul><li><h3>40 jam seminggu</h3><p>7 jam sehari untuk 6 hari kerja, atau 8 jam sehari untuk 5 hari kerja.</p><small>Pasal 115</small></li><li><h3>Lembur harus disetujui</h3><p>Lembur perlu persetujuan Anda dan perintah tertulis atau digital. Batasnya 4 jam sehari dan 18 jam seminggu.</p><small>Pasal 116</small></li><li><h3>Upah lembur hari kerja</h3><p>Jam pertama 1,5 kali upah sejam, jam berikutnya 2 kali. Upah sejam adalah gaji pokok ditambah tunjangan tetap, dibagi 173.</p><small>Pasal 116</small></li><li><h3>Upah lembur hari libur</h3><p>Untuk 5 hari kerja: 8 jam pertama 2 kali, jam ke-9 3 kali, jam ke-10 sampai 12 4 kali. Untuk 6 hari kerja: 7 jam pertama 2 kali, jam ke-8 3 kali, jam ke-9 sampai 11 4 kali.</p><small>Pasal 125</small></li><li><h3>Istirahat</h3><p>Paling sedikit setengah jam setelah bekerja 4 jam terus-menerus. Libur mingguan 1 hari untuk 6 hari kerja atau 2 hari untuk 5 hari kerja.</p><small>Pasal 118</small></li><li><h3>Cuti tahunan 12 hari</h3><p>Berhak setelah bekerja 12 bulan terus-menerus. Cuti bersama tidak boleh mengurangi cuti tahunan.</p><small>Pasal 118 ayat 5 dan 6</small></li><li><h3>Cuti melahirkan</h3><p>Paling singkat 3 bulan dengan gaji penuh. Bisa ditambah paling lama 3 bulan dengan surat dokter untuk kondisi khusus: bulan ke-4 dibayar penuh, bulan ke-5 dan ke-6 75%. Istirahat keguguran 1,5 bulan atau sesuai surat dokter.</p><small>Pasal 121 dan 123</small></li><li><h3>Cuti haid dan cuti suami</h3><p>Haid yang terasa sakit: paling lama 2 hari. Suami yang istrinya melahirkan: 2 hari, bisa ditambah paling lama 3 hari.</p><small>Pasal 120 dan 124</small></li><li><h3>Kerja malam untuk perempuan</h3><p>Kerja antara pukul 23.00 dan 07.00 wajib disertai makanan bergizi, antar-jemput, dan keamanan. Pekerja hamil tidak boleh bekerja pada jam itu.</p><small>Pasal 114</small></li></ul></details>
+<details class="grp teknik"><summary><i></i>Jaminan sosial dan keselamatan<span>5 hak</span></summary><ul><li><h3>BPJS lengkap</h3><p>Perusahaan wajib mendaftarkan Anda ke jaminan kesehatan, kecelakaan kerja, kematian, hari tua, pensiun, dan kehilangan pekerjaan. Untuk TAD, tanggung jawab ini ada di perusahaan alih daya.</p><small>Pasal 99 dan 155</small></li><li><h3>Uang tunai saat kehilangan pekerjaan</h3><p>Program JKP memberi 60% upah paling lama 6 bulan, dengan batas upah Rp5 juta. Pekerja kontrak mendapatkannya kalau di-PHK sebelum kontraknya berakhir.</p><small>PP 37/2021 dan PP 6/2025</small></li><li><h3>Keselamatan kerja</h3><p>Anda berhak atas pelindungan keselamatan, kesehatan, dan perlakuan yang sesuai martabat. Di perusahaan dengan 100 pekerja atau lebih, atau yang berisiko tinggi, alat pelindung diri disediakan atas biaya perusahaan.</p><small>Pasal 129 dan 130</small></li><li><h3>Bebas dari pelecehan</h3><p>Perusahaan wajib mencegah pelecehan seksual di tempat kerja.</p><small>Pasal 114</small></li><li><h3>Berserikat</h3><p>Anda boleh membentuk atau ikut serikat pekerja. Perusahaan dilarang menurunkan upah, memindahkan, atau memecat karena itu.</p><small>Pasal 168 dan 169</small></li></ul></details>
+<details class="grp sales"><summary><i></i>Saat kontrak habis atau di-PHK<span>5 hak</span></summary><ul><li><h3>Uang kompensasi akhir kontrak</h3><p>Wajib dibayar saat kontrak berakhir. Hitungannya masa kerja dalam bulan dibagi 12, dikali 1 bulan upah, dengan masa kerja paling sedikit 1 bulan. Rumus ini dari PP 35/2021, yang masih dipakai sampai ada aturan pengganti.</p><small>Pasal 88 dan 310, PP 35/2021</small></li><li><h3>Ganti rugi kalau diputus di tengah kontrak</h3><p>Pihak yang mengakhiri kontrak sebelum waktunya wajib membayar ganti rugi sebesar upah sampai kontrak seharusnya selesai. Ini berlaku dua arah, jadi pekerja yang berhenti lebih awal juga bisa terkena.</p><small>Pasal 90</small></li><li><h3>Pesangon untuk pekerja tetap</h3><p>TAD berstatus PKWTT yang di-PHK berhak atas pesangon 1 sampai 9 bulan upah menurut masa kerja, ditambah uang penghargaan masa kerja dan uang penggantian hak. Besar akhirnya tergantung alasan PHK.</p><small>Pasal 232</small></li><li><h3>Alasan PHK yang dilarang</h3><p>Antara lain sakit dengan surat dokter selama tidak lebih dari 12 bulan terus-menerus, hamil, melahirkan, gugur kandungan, menyusui, menikah, dan beribadah.</p><small>Pasal 230</small></li><li><h3>Dirundingkan lebih dulu</h3><p>PHK yang dipersoalkan dirundingkan dulu antara pekerja dan perusahaan, paling lama 30 hari kerja.</p><small>Pasal 228</small></li></ul></details>
+<p class="src">Sumber: <a href="https://peraturan.bpk.go.id/Details/359755/uu-no-27-tahun-2026-pelindungan-ketenagakerjaan" target="_blank" rel="noopener">naskah UU 27/2026</a>, <a href="https://peraturan.bpk.go.id/Details/161904/pp-no-35-tahun-2021/" target="_blank" rel="noopener">PP 35/2021</a>, PP 6/2025, Permenaker 6/2016, dan Permenaker 7/2026. Ringkasan ini bukan nasihat hukum.</p>
+</div></section>
+
+<section class="band" id="upah"><div class="in">
+<div class="hd"><h2>Hitung upah, lembur, dan THR</h2><p>Angka di bawah hanya contoh. Ganti dengan angka di kontrak atau slip gaji Anda. Hitungan berjalan di perangkat Anda dan tidak dikirim ke mana pun.</p></div>
+<div class="ht"><form id="kf">
+<label>Provinsi<select id="k-p"><option>Aceh</option><option>Sumatera Utara</option><option>Sumatera Barat</option><option>Riau</option><option>Jambi</option><option>Sumatera Selatan</option><option>Bengkulu</option><option>Lampung</option><option>Bangka Belitung</option><option>Kepulauan Riau</option><option selected="selected">DKI Jakarta</option><option>Jawa Barat</option><option>Jawa Tengah</option><option>DI Yogyakarta</option><option>Jawa Timur</option><option>Banten</option><option>Bali</option><option>Nusa Tenggara Barat</option><option>Nusa Tenggara Timur</option><option>Kalimantan Barat</option><option>Kalimantan Tengah</option><option>Kalimantan Selatan</option><option>Kalimantan Timur</option><option>Kalimantan Utara</option><option>Sulawesi Utara</option><option>Sulawesi Tengah</option><option>Sulawesi Selatan</option><option>Sulawesi Tenggara</option><option>Gorontalo</option><option>Sulawesi Barat</option><option>Maluku</option><option>Maluku Utara</option><option>Papua Barat</option><option>Papua Barat Daya</option><option>Papua</option><option>Papua Selatan</option><option>Papua Tengah</option><option>Papua Pegunungan</option></select></label>
+<label>UMK daerah (opsional)<input id="k-u" inputmode="numeric" placeholder="Kalau ada"/></label>
+<label>Gaji pokok<input id="k-g" inputmode="numeric" value="5.000.000"/></label>
+<label>Tunjangan tetap<input id="k-t" inputmode="numeric" value="1.200.000"/></label>
+<label>Hari kerja seminggu<select id="k-h"><option value="5">5 hari</option><option value="6">6 hari</option></select></label>
+<label>Masa kerja (bulan)<input id="k-m" inputmode="numeric" value="8"/></label>
+<fieldset><legend>Lembur hari kerja</legend><label>Jam sehari<input id="k-j" inputmode="decimal" value="2"/></label><label>Berapa hari<input id="k-d" inputmode="numeric" value="5"/></label></fieldset>
+<fieldset><legend>Lembur hari libur</legend><label>Jam sehari<input id="k-lj" inputmode="decimal" value="8"/></label><label>Berapa hari<input id="k-ld" inputmode="numeric" value="1"/></label></fieldset>
+</form>
+<dl id="hs" aria-live="polite"></dl></div>
+<div class="hd" id="provinsi"><h2>Upah minimum provinsi 2027</h2><p>Berlaku mulai 1 Januari 2027. Banyak kabupaten dan kota punya UMK yang lebih tinggi, jadi cek juga pengumuman di daerah Anda.</p></div>
+<ol id="ump"></ol>
+<p class="src">Sumber angka: daftar Kementerian Ketenagakerjaan yang dimuat <a href="https://ekonomi.bisnis.com/read/20270101/12/2033392/lengkap-daftar-ump-2027-kenaikannya-di-seluruh-indonesia-berlaku-per-1-januari-2027" target="_blank" rel="noopener">Bisnis.com, 1 Januari 2027</a>. Pecahan di bawah satu rupiah dihilangkan.</p>
+</div></section>
+
+<section class="band" id="tanya"><div class="in">
+<div class="hd"><h2>Tanya jawab</h2><p>28 pertanyaan yang sering muncul dari tenaga alih daya. Pasal yang disebut ada di UU 27/2026, kecuali ditulis lain.</p></div>
+<div class="s"><label class="sr" for="tq">Cari pertanyaan</label><input id="tq" type="search" placeholder="Cari, misalnya: lembur, hamil, ijazah" autocomplete="off"/></div>
+<div class="qs">
+<div class="qg"><h3>Kontrak</h3><details class="qa"><summary>Apa itu TAD?</summary><p>TAD singkatan dari tenaga alih daya, yaitu pekerja yang dipekerjakan perusahaan alih daya (outsourcing) lalu ditempatkan di perusahaan lain.</p></details><details class="qa"><summary>Siapa yang bertanggung jawab atas gaji dan BPJS saya?</summary><p>Perusahaan alih daya, karena hubungan kerja Anda dengan mereka (Pasal 99 UU 27/2026). Perusahaan tempat Anda ditempatkan tetap bertanggung jawab memastikan hak itu dipenuhi (Pasal 4 Permenaker 7/2026).</p></details><details class="qa"><summary>Pekerjaan apa saja yang boleh dialihdayakan?</summary><p>Jasa penunjang: kebersihan, penyediaan makanan, pengamanan, dan angkutan pekerja (Pasal 95). Tambang, migas, dan BUMN boleh mengalihdayakan jasa penunjang lain lewat anak perusahaannya (Pasal 96 dan 97).</p></details><details class="qa"><summary>Saya TAD sales, call center, atau IT. Apakah kontrak saya batal?</summary><p>Tidak otomatis. Perjanjian alih daya yang dibuat sebelum 28 Oktober 2026 tetap berlaku sampai berakhir, dan perusahaan diberi waktu 1 tahun untuk menyesuaikan diri (Pasal 306). Apakah pekerjaan Anda termasuk jasa penunjang perlu dinilai per kasus. Tanyakan ke dinas ketenagakerjaan kalau ragu.</p></details><details class="qa"><summary>Berapa lama TAD boleh dikontrak?</summary><p>Paling lama 4 tahun: 2 tahun, lalu dua kali perpanjangan yang masing-masing paling lama 1 tahun (Pasal 82). Pindah vendor di pekerjaan yang sama tidak mengulang hitungan dari nol (Pasal 99).</p></details><details class="qa"><summary>Apakah TAD bisa menjadi karyawan tetap?</summary><p>Bisa, kalau diangkat. Ada juga keadaan yang mengubah status menurut hukum: kontrak tidak dibuat tertulis (Pasal 85), atau Anda dipakai langsung untuk proses produksi sehingga hubungan kerja beralih ke perusahaan pemberi pekerjaan (Pasal 98).</p></details><details class="qa"><summary>Bolehkah perusahaan menahan ijazah saya?</summary><p>Tidak boleh, kecuali ijazah atau sertifikat dari pelatihan yang dibiayai perusahaan dengan perjanjian tertulis (Pasal 78). Kalau terlanjur ditahan, minta kembali secara tertulis lalu laporkan.</p></details></div>
+<div class="qg"><h3>Gaji dan lembur</h3><details class="qa"><summary>Apakah gaji pokok harus minimal UMK?</summary><p>Yang harus mencapai upah minimum adalah gaji pokok ditambah tunjangan tetap, atau gaji tanpa tunjangan kalau memang tidak ada tunjangan (Pasal 140). Jadi gaji pokok saja bisa di bawah UMK, asalkan jumlahnya dengan tunjangan tetap mencapai UMK dan gaji pokoknya paling sedikit 75% dari jumlah itu (Pasal 150).</p></details><details class="qa"><summary>Apa bedanya UMP dan UMK?</summary><p>UMP berlaku untuk satu provinsi. UMK berlaku untuk kabupaten atau kota tertentu dan nilainya harus lebih tinggi dari UMP. Kalau daerah Anda punya UMK, itulah yang dipakai.</p></details><details class="qa"><summary>Gaji saya di bawah upah minimum. Apa akibatnya bagi perusahaan?</summary><p>Membayar di bawah upah minimum adalah tindak pidana, dengan ancaman penjara paling lama 4 tahun dan/atau denda (Pasal 288). Kumpulkan slip gaji dan kontrak, tagih secara tertulis, lalu laporkan ke pengawas ketenagakerjaan. Usaha mikro dan kecil punya aturan sendiri (Pasal 144).</p></details><details class="qa"><summary>Bagaimana menghitung lembur?</summary><p>Bagi gaji pokok dan tunjangan tetap dengan 173 untuk mendapat upah sejam. Jam lembur pertama dikali 1,5 dan jam berikutnya dikali 2. Contoh: gaji Rp5.190.000, upah sejam Rp30.000, lembur 3 jam = Rp45.000 + Rp60.000 + Rp60.000 = Rp165.000.</p></details><details class="qa"><summary>Bolehkah saya menolak lembur?</summary><p>Boleh. Lembur harus dengan persetujuan pekerja dan perintah tertulis atau digital (Pasal 116).</p></details><details class="qa"><summary>Lembur saya tidak dibayar. Apakah itu melanggar?</summary><p>Ya. Tidak membayar upah lembur diancam penjara paling lama 1 tahun dan/atau denda (Pasal 281). Simpan perintah lembur, absensi, dan pesan dari atasan sebagai bukti.</p></details><details class="qa"><summary>Apakah TAD mendapat THR?</summary><p>Ya, sejak masa kerja 1 bulan, baik kontrak maupun tetap. Yang membayar adalah perusahaan alih daya.</p></details><details class="qa"><summary>Kontrak saya habis sebelum hari raya. Apakah tetap dapat THR?</summary><p>Untuk pekerja kontrak, tidak, kalau kontraknya berakhir sebelum hari raya. Pekerja tetap yang di-PHK dalam 30 hari sebelum hari raya masih berhak (Pasal 7 Permenaker 6/2016).</p></details></div>
+<div class="qg"><h3>Cuti dan jaminan</h3><details class="qa"><summary>Apakah TAD mendapat cuti tahunan?</summary><p>Ya, paling sedikit 12 hari kerja setelah bekerja 12 bulan terus-menerus. Cuti bersama tidak memotong jatah itu (Pasal 118).</p></details><details class="qa"><summary>Apakah gaji dipotong saat sakit?</summary><p>Tidak selama 4 bulan pertama. Setelah itu turun bertahap menjadi 75%, 50%, lalu 25% (Pasal 149). Siapkan surat dokter.</p></details><details class="qa"><summary>Saya hamil. Bolehkah kontrak saya diputus?</summary><p>Hamil, melahirkan, gugur kandungan, dan menyusui tidak boleh menjadi alasan PHK (Pasal 230). Kontrak tetap bisa berakhir sesuai tanggalnya. Cuti melahirkan paling singkat 3 bulan dengan gaji penuh.</p></details><details class="qa"><summary>Bagaimana mengecek BPJS saya aktif?</summary><p>Cek BPJS Ketenagakerjaan lewat aplikasi JMO dan BPJS Kesehatan lewat Mobile JKN. Kalau gaji dipotong iuran tetapi status tidak aktif, laporkan ke kantor BPJS dan pengawas ketenagakerjaan.</p></details><details class="qa"><summary>Saya kecelakaan saat bekerja. Apa yang harus dilakukan?</summary><p>Cari pertolongan medis dulu, lalu segera beri tahu perusahaan alih daya dan penanggung jawab di tempat kerja. Biaya perawatan ditanggung lewat Jaminan Kecelakaan Kerja kalau Anda terdaftar. Simpan foto, nama saksi, dan surat dokter.</p></details></div>
+<div class="qg"><h3>Kontrak habis dan PHK</h3><details class="qa"><summary>Apakah TAD mendapat pesangon?</summary><p>Tergantung status. TAD kontrak (PKWT) mendapat uang kompensasi saat kontrak berakhir (Pasal 88). TAD tetap (PKWTT) yang di-PHK berhak atas pesangon (Pasal 232).</p></details><details class="qa"><summary>Berapa uang kompensasi kontrak 1 tahun?</summary><p>Satu bulan upah, yaitu gaji pokok ditambah tunjangan tetap. Kontrak 6 bulan mendapat setengahnya dan kontrak 2 tahun mendapat dua kalinya.</p></details><details class="qa"><summary>Saya diberhentikan sebelum kontrak habis. Apa hak saya?</summary><p>Ganti rugi sebesar upah sampai tanggal akhir kontrak (Pasal 90) dan, kalau kepesertaan dan iurannya memenuhi syarat, uang tunai JKP. Minta alasan pemberhentian secara tertulis.</p></details><details class="qa"><summary>Saya ingin berhenti sebelum kontrak habis. Apakah kena denda?</summary><p>Bisa. Pasal 90 berlaku untuk kedua pihak. Bicarakan dulu dan minta kesepakatan tertulis kalau perusahaan membebaskan ganti rugi.</p></details></div>
+<div class="qg"><h3>Melamar dan portal ini</h3><details class="qa"><summary>Apakah melamar kerja outsourcing harus membayar?</summary><p>Jangan membayar. Permintaan uang untuk seragam, pelatihan, atau administrasi adalah tanda penipuan yang umum.</p></details><details class="qa"><summary>Apakah saya bisa melamar lewat portal ini?</summary><p>Tidak. Portal ini mengarahkan Anda ke halaman lowongan perusahaannya. Kami tidak menerima lamaran, KTP, atau ijazah.</p></details><details class="qa"><summary>Seberapa baru datanya?</summary><p>Daftar perusahaan dan contoh lowongan diperiksa pada 1 Januari 2027, sama seperti upah minimum dan aturannya. Lowongan bisa ditutup kapan saja.</p></details><details class="qa"><summary>Apakah portal ini milik pemerintah?</summary><p>Bukan. Portal ini independen. Untuk keputusan resmi, rujuk naskah undang-undang, dinas ketenagakerjaan, atau bantuan hukum.</p></details></div>
+</div><p id="tn" hidden="hidden">Belum ada pertanyaan yang cocok. Coba kata lain yang lebih pendek.</p>
+</div></section>
+
+<section class="band" id="aman"><div class="in">
+<div class="hd"><h2>Tips aman dan cara melapor</h2><p>Dari sebelum melamar sampai hak tidak dibayar.</p></div>
+<div class="tp"><div><h3>Sebelum melamar</h3><ul>
+<li>Jangan membayar apa pun untuk seragam, pelatihan, atau administrasi.</li>
+<li>Cocokkan alamat situs yang terbuka dengan alamat di tombolnya.</li>
+<li>Undangan dari alamat Gmail atau nomor pribadi perlu dicek ke kantor perusahaannya.</li>
+<li>Jangan kirim foto KTP, kode OTP, atau nomor rekening sebelum proses seleksinya jelas.</li></ul></div>
+<div><h3>Sebelum tanda tangan kontrak</h3><ul>
+<li>Nama perusahaan alih daya dan perusahaan tempat Anda ditempatkan tertulis.</li>
+<li>Jabatan, lokasi, tanggal mulai, dan tanggal berakhir jelas.</li>
+<li>Gaji pokok dan tunjangan tetap ditulis terpisah dan mencapai upah minimum.</li>
+<li>Jam kerja, lembur, cuti, THR, dan BPJS disebutkan.</li>
+<li>Ada jaminan hak beralih kalau perusahaan alih daya berganti.</li>
+<li>Tidak ada syarat menyerahkan ijazah asli. Simpan satu salinan kontrak.</li></ul></div>
+<div><h3>Kalau hak tidak dipenuhi</h3><ol>
+<li>Kumpulkan bukti: kontrak, slip gaji, absensi, perintah lembur, dan percakapan.</li>
+<li>Sampaikan secara tertulis ke perusahaan alih daya. Tembuskan ke perusahaan tempat Anda ditempatkan.</li>
+<li>Minta perundingan. Batasnya 30 hari kerja.</li>
+<li>Laporkan ke pengawas ketenagakerjaan atau dinas ketenagakerjaan. Kalau tetap buntu, minta mediasi sebelum ke pengadilan hubungan industrial.</li></ol>
+<p class="lk"><a class="pri" href="https://lapormenaker.kemnaker.go.id" target="_blank" rel="noopener">Buka Lapor Menaker</a><a href="https://www.bpjsketenagakerjaan.go.id" target="_blank" rel="noopener">BPJS Ketenagakerjaan</a></p></div></div>
 </div></section>
 </main>
+<footer class="band"><div class="in"><b>Portal TAD Indonesia</b><p>Portal independen, bukan situs pemerintah. Tidak berafiliasi dengan perusahaan yang tercantum dan tidak menerima lamaran. Logo diambil dari situs resmi dan tetap milik masing-masing perusahaan. Perusahaan yang logonya belum tersedia memakai lambang inisial.</p></div></footer>
+<button id="up" hidden="hidden">Ke atas</button>
+</div>
+<script>
+//<![CDATA[
+LADisi('lad','beranda')
+//]]>
+</script>
 <b:else/>
-<header class='hero'><div class='in'>
-<nav aria-label="Utama"><b><a expr:href='data:blog.homepageUrl'>Loker Alih Daya</a></b><a expr:href='data:blog.homepageUrl + &quot;#portal&quot;'>Perusahaan</a><a expr:href='data:blog.homepageUrl + &quot;#lowongan&quot;'>Lowongan</a><a expr:href='data:blog.homepageUrl + &quot;#cara&quot;'>Arti status</a><a expr:href='data:blog.homepageUrl + &quot;#aman&quot;'>Tips aman</a><a hidden="hidden" href="/search" id="art">Artikel</a><button id="md" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm0 1.6v10.8A5.4 5.4 0 0 1 8 2.6Z"/></svg><span>Mode gelap</span></button></nav></div></header>
+<div id='lad'><div class="head"><nav class="in" aria-label="Utama"><b><a href="/">Portal TAD Indonesia</a></b><a href="/#portal">Perusahaan</a><a href="/#lowongan">Lowongan</a><a href="/#hak">Hak TAD</a><a href="/#upah">Upah &amp; lembur</a><a href="/#tanya">Tanya jawab</a><a href="/#aman">Tips &amp; lapor</a><a hidden="hidden" href="/search" id="art">Artikel</a><button id="md" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm0 1.6v10.8A5.4 5.4 0 0 1 8 2.6Z"/></svg><span>Mode gelap</span></button></nav></div></div>
+<script>
+//<![CDATA[
+LADisi('lad','menu')
+//]]>
+</script>
 </b:if>
 <div id='artikel'>
 <b:section class='section' id='utama' maxwidgets='5' showaddelement='yes'>
 <b:widget id='Blog1' locked='true' title='Postingan Blog' type='Blog'/>
 </b:section>
 </div>
-<footer class="band"><div class="in"><b>Loker Alih Daya</b><p>Direktori independen. Tidak berafiliasi dengan perusahaan yang tercantum dan tidak menerima lamaran. Logo diambil dari situs resmi dan tetap milik masing-masing perusahaan. Perusahaan yang logonya belum tersedia memakai lambang inisial.</p></div></footer>
 <b:if cond='data:view.isHomepage'>
-<button id="up" hidden="hidden">Ke atas</button>
 <script>
 //<![CDATA[
+LADjalan('skrip',function(){
 {
 // Tambah mitra baru: salin satu objek di akhir P (urutan P dipakai J). f = bidang (sales, cs, kredit, admin, teknik, ops). s:1 = ada tanggal yang masih baru. t = own (halaman karier sendiri), jobs (lewat situs loker), cari (belum ada tautan).
 const P=[
@@ -316,7 +424,7 @@ const J=[
 ];
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const host=u=>new URL(u).hostname.replace(/^www\./,'');
-const S=Object.assign({f:'',q:'',st:'',w:'',so:'',sv:false,all:false,n:12},{});
+const S=Object.assign({f:'',q:'',st:'',w:'',so:'',sv:false,all:false,n:10},{});
 let saved=[];try{saved=JSON.parse(localStorage.getItem('lad-simpan')||'[]')}catch(e){}
 const lv=p=>p.t?{own:2,jobs:3,cari:4}[p.t]:p.s?0:1,EV=['Masih baru','Masih tayang','Halaman karier','Situs loker','Belum ada tautan'];
 P.forEach((p,i)=>p.x=[p.n,p.k,p.d,p.j,p.c,p.a,...J.filter(j=>j[3]===i).map(j=>j[0]+' '+j[1])].join(' ').toLowerCase());
@@ -341,7 +449,7 @@ const cards=()=>{
   const r=base.filter(({p})=>S.st===''||lv(p)==S.st).sort(S.so?(a,b)=>a.p.n.localeCompare(b.p.n,'id'):(a,b)=>lv(a.p)-lv(b.p)||a.i-b.i);
   const empty=S.sv&&!saved.length,on=S.f||S.w||S.q||S.sv||S.st!=='';
   $('list').innerHTML=r.slice(0,S.n).map(card).join('')||`<li class="none"><h3>${empty?'Belum ada perusahaan yang disimpan':'Tidak ada perusahaan yang cocok'}</h3><p>${empty?'Tekan ikon penanda di samping tombol lowongan. Simpanan hanya tersimpan di perangkat ini.':'Coba kata yang lebih umum, misalnya “sales” atau nama kota.'}</p><button data-r>${empty?'Lihat semua perusahaan':'Hapus saringan'}</button></li>`;
-  const left=r.length-S.n;$('lm').hidden=left<=0;$('lm').textContent=`Tampilkan ${Math.min(12,left)} lagi dari ${left} perusahaan`;
+  const left=r.length-S.n;$('lm').hidden=left<=0;$('lm').textContent=`Tampilkan ${Math.min(10,left)} lagi dari ${left} perusahaan`;
   $('info').textContent=on?`${r.length} dari ${P.length} perusahaan`:`${P.length} perusahaan`;$('rs').hidden=!on;
   $('st').innerHTML=[['','Semua',base.length],...EV.map((e,i)=>[String(i),e,base.filter(({p})=>lv(p)===i).length])].map(([v,l,n])=>`<button data-v="${v}" aria-pressed="${S.st===v}">${v?`<i class="dot k${v}"></i>`:''}${l} <span>${n}</span></button>`).join('');
   document.querySelectorAll('#crew button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===S.f));
@@ -351,31 +459,56 @@ const cards=()=>{
   $('jobs').innerHTML=js.slice(0,n).map(j=>`<li><div class="jb">${mark(P[j[3]])}<div><b>${esc(j[0])}</b><span>${esc(P[j[3]].n)}</span></div></div><div>${esc(j[1])}${j[2]?`<span>${j[2]}</span>`:''}</div><div class="t">${esc(j[4])}</div><a href="${P[j[3]].u}" target="_blank" rel="noopener" aria-label="Lihat ${esc(j[0])} di portal ${esc(P[j[3]].n)}">Lihat</a></li>`).join('')||'<li class="none">Tidak ada contoh lowongan yang cocok. Cek langsung di halaman perusahaannya.</li>';
   $('more').hidden=js.length<=10;$('more').textContent=S.all?'Tampilkan lebih sedikit':`Tampilkan semua ${js.length} contoh`;
 };
-const set=o=>{Object.assign(S,{n:12},o);cards()},go=()=>$('portal').scrollIntoView(),reset=()=>set({f:'',w:'',q:'',st:'',sv:false});
+const set=o=>{Object.assign(S,{n:10},o);cards()},go=()=>$('portal').scrollIntoView(),reset=()=>set({f:'',w:'',q:'',st:'',sv:false});
 $('crew').onclick=e=>{const b=e.target.closest('button');if(!b)return;set({f:S.f===b.dataset.f?'':b.dataset.f});go()};
 $('hf').onsubmit=e=>{e.preventDefault();set({f:'',w:'',st:'',sv:false,q:$('hq').value.trim()});$('hq').blur();go()};
 $('bd-sel').onchange=e=>set({f:e.target.value});$('wl').onchange=e=>set({w:e.target.value});$('so').onchange=e=>set({so:e.target.value});
 $('q').oninput=e=>set({q:e.target.value});$('sv').onclick=()=>set({sv:!S.sv});
 $('st').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v,x=$('st').scrollLeft;set({st:v});$('st').scrollLeft=x;$('st').querySelector(`[data-v="${v}"]`).focus({preventScroll:true})};
 $('rs').onclick=()=>{reset();$('q').focus({preventScroll:true})};
-$('lm').onclick=()=>{const k=S.n;S.n+=12;cards();document.querySelectorAll('#list .co')[k]?.querySelector('a').focus({preventScroll:true})};
+$('lm').onclick=()=>{const k=S.n;S.n+=10;cards();document.querySelectorAll('#list .co')[k]?.querySelector('a').focus({preventScroll:true})};
 $('more').onclick=()=>{S.all=!S.all;cards();if(!S.all)$('lowongan').scrollIntoView()};
 $('list').onclick=e=>{if(e.target.closest('[data-r]'))return reset();const b=e.target.closest('[data-s]');if(!b)return;const n=b.dataset.s;saved=saved.includes(n)?saved.filter(x=>x!==n):[...saved,n];try{localStorage.setItem('lad-simpan',JSON.stringify(saved))}catch(e){}cards();([...document.querySelectorAll('[data-s]')].find(x=>x.dataset.s===n)||$('sv')).focus({preventScroll:true})};
 $('up').onclick=()=>scrollTo({top:0});
 new IntersectionObserver(([e])=>$('up').hidden=e.isIntersecting).observe(document.querySelector('.hero'));
+// Upah minimum provinsi 2027 (Kemnaker). Ganti angkanya setiap Januari.
+const UMP=[["Aceh",4197134],["Sumatera Utara",3410000],["Sumatera Barat",3383258],["Riau",4031142],["Jambi",3711516],["Sumatera Selatan",4210059],["Bengkulu",3059085],["Lampung",3285152],["Bangka Belitung",4299000],["Kepulauan Riau",4229356],["DKI Jakarta",6136941],["Jawa Barat",3000000],["Jawa Tengah",2655454],["DI Yogyakarta",2725000],["Jawa Timur",2730000],["Banten",3372828],["Bali",4559287],["Nusa Tenggara Barat",2921059],["Nusa Tenggara Timur",2602441],["Kalimantan Barat",3316862],["Kalimantan Tengah",3949697],["Kalimantan Selatan",4055221],["Kalimantan Timur",4046360],["Kalimantan Utara",4027901],["Sulawesi Utara",4323465],["Sulawesi Tengah",3452372],["Sulawesi Selatan",4233913],["Sulawesi Tenggara",3568198],["Gorontalo",3748000],["Sulawesi Barat",3502290],["Maluku",3584844],["Maluku Utara",3650650],["Papua Barat",4118000],["Papua Barat Daya",4042500],["Papua",4661424],["Papua Selatan",4771600],["Papua Tengah",4285848],["Papua Pegunungan",4285850]];
+const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID'),nm=i=>Math.max(0,parseFloat($(i).value.replace(/\./g,'').replace(',','.'))||0);
+const urut=[...UMP].sort((a,b)=>b[1]-a[1]);
+$('ump').innerHTML=urut.map(([n,v])=>`<li data-p="${n}"><span>${n}</span><i><u style="width:${(v/urut[0][1]*100).toFixed(1)}%"></u></i><b>${rp(v)}</b></li>`).join('');
+const hit=()=>{
+  const pv=$('k-p').value,ump=UMP.find(x=>x[0]===pv)[1],umk=nm('k-u'),min=umk||ump,g=nm('k-g'),t=nm('k-t'),U=g+t,sj=U/173,m=nm('k-m'),h6=$('k-h').value==='6';
+  const a=Math.min(nm('k-j'),4),b=Math.min(nm('k-lj'),h6?11:12),x=h6?7:8;
+  const lk=(Math.min(a,1)*1.5+Math.max(a-1,0)*2)*sj*nm('k-d'),ll=(Math.min(b,x)*2+Math.min(Math.max(b-x,0),1)*3+Math.max(b-x-1,0)*4)*sj*nm('k-ld');
+  const ps=U?g/U*100:0,r=(l,v,k,w)=>`<div${w?' class="w"':''}><dt>${l}</dt><dd><b>${v}</b><span>${k}</span></dd></div>`;
+  $('hs').innerHTML=r('Dibanding '+(umk?'UMK':'UMP '+pv),U>=min?'Memenuhi':'Kurang '+rp(min-U),`Gaji pokok dan tunjangan tetap ${rp(U)}, batasnya ${rp(min)}`,U<min)
+  +r('Porsi gaji pokok',ps.toLocaleString('id-ID',{maximumFractionDigits:1})+'%',ps>=75?'Memenuhi batas 75%':'Di bawah batas 75%',ps<75)
+  +r('Upah lembur',rp(lk+ll),`Hari kerja ${rp(lk)}, hari libur ${rp(ll)}. Upah sejam ${rp(sj)}`)
+  +r('Gaji ditambah lembur',rp(U+lk+ll),'Sebelum potongan BPJS dan pajak')
+  +r('THR',rp(m<1?0:Math.min(m,12)/12*U),m<1?'Berhak setelah bekerja 1 bulan':m>=12?'1 bulan upah':'Masa kerja dibagi 12, dikali 1 bulan upah')
+  +r('Kompensasi akhir kontrak',rp(m<1?0:m/12*U),'Untuk pekerja kontrak, kalau kontrak berakhir pada masa kerja ini');
+  document.querySelectorAll('#ump li').forEach(l=>l.classList.toggle('on',l.dataset.p===pv));
+};
+$('kf').oninput=e=>{const i=e.target;if(/^k-[ugt]$/.test(i.id)){const d=i.value.replace(/\D/g,'');i.value=d?Number(d).toLocaleString('id-ID'):''}hit()};
+$('kf').onsubmit=e=>e.preventDefault();hit();
+$('tq').oninput=()=>{const w=$('tq').value.toLowerCase().split(/\s+/).filter(Boolean);let n=0;document.querySelectorAll('.qg').forEach(g=>{let k=0;g.querySelectorAll('.qa').forEach(d=>{const ok=w.every(x=>d.textContent.toLowerCase().includes(x));d.hidden=!ok;k+=ok});g.hidden=!k;n+=k});$('tn').hidden=n>0};
+const nl=[...document.querySelectorAll('nav a[href^="#"]')],io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nl.forEach(a=>{if(a.hash==='#'+e.target.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}),{rootMargin:'-30% 0px -65% 0px'});
+document.querySelectorAll('section[id]').forEach(x=>io.observe(x));
 cards();
 }
+})
 //]]>
 </script>
 <b:else/>
+<div id='ladf'><footer class="band"><div class="in"><b>Portal TAD Indonesia</b><p>Portal independen, bukan situs pemerintah. Tidak berafiliasi dengan perusahaan yang tercantum dan tidak menerima lamaran. Logo diambil dari situs resmi dan tetap milik masing-masing perusahaan. Perusahaan yang logonya belum tersedia memakai lambang inisial.</p></div></footer></div>
 <script>
 //<![CDATA[
-(function(){
+LADisi('ladf','kaki');LADjalan('skripMenu',function(){(function(){
 var e=document.documentElement,b=document.getElementById('md');
 function t(d){if(d)e.setAttribute('data-mode','dark');else e.removeAttribute('data-mode');b.setAttribute('aria-pressed',d);b.lastElementChild.textContent=d?'Mode terang':'Mode gelap'}
 t(e.getAttribute('data-mode')==='dark');
 b.onclick=function(){var d=e.getAttribute('data-mode')!=='dark';t(d);try{localStorage.setItem('lad-mode',d?'dark':'light')}catch(x){}};
-})();
+})();})
 //]]>
 </script>
 </b:if>

@@ -1,0 +1,29 @@
+name: Perbarui hasil
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: perbarui
+jobs:
+  buat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - run: python3 alat/buat.py
+      - name: Simpan kalau ada yang berubah
+        run: |
+          git add -A hasil
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Perbarui isi folder hasil"
+            git push
+          fi
+      - name: Segarkan salinan yang dibaca Blogspot
+        run: curl -fsS "https://purge.jsdelivr.net/gh/kelpln/loker-alih-daya@main/hasil/blogspot.js"
